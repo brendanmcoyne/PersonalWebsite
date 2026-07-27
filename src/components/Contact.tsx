@@ -1,6 +1,32 @@
-// Contact.tsx
-
 import { useState } from "react";
+import { styled } from "styled-components";
+
+const FormFlex = styled.form`
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: auto;
+`;
+
+const FormButton = styled.button`
+    padding: 12px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    &:hover {
+        background: #444;
+    }
+`;
+
+const FormInput = styled.input`
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #888;
+    font-size: 16px;
+`;
 
 export default function Contact() {
     const [status, setStatus] = useState("");
@@ -34,34 +60,33 @@ export default function Contact() {
         <section>
             <h2>Contact Me</h2>
 
-            <form onSubmit={onSubmit}>
+            <FormFlex onSubmit={onSubmit}>
 
-                <input
+                <FormInput
                     type="text"
                     name="name"
                     placeholder="Your Name"
                     required
                 />
 
-                <input
+                <FormInput
                     type="email"
                     name="email"
                     placeholder="Your Email"
                     required
                 />
 
-                <textarea
+                <FormInput style={{paddingBottom: "60px"}}
                     name="message"
                     placeholder="Message"
-                    rows={6}
                     required
                 />
 
-                <button type="submit">
+                <FormButton type="submit">
                     Send Message
-                </button>
+                </FormButton>
 
-            </form>
+            </FormFlex>
 
             <p>{status}</p>
         </section>
