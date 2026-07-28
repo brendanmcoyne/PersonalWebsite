@@ -1,94 +1,292 @@
 import { useState } from "react";
 import { styled } from "styled-components";
 
-const FormFlex = styled.form`
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    max-width: 500px;
-    margin: auto;
+const ContactSection = styled.section`
+  width: min(900px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 7rem 0;
 `;
 
-const FormButton = styled.button`
-    padding: 12px;
-    background: #222;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    &:hover {
-        background: #444;
-    }
+const ContactCard = styled.div`
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(94, 234, 212, 0.1),
+      transparent 18rem
+    ),
+    rgba(15, 23, 42, 0.55);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(18px);
 `;
 
-const FormInput = styled.input`
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #888;
-    font-size: 16px;
+const Header = styled.div`
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+`;
+
+const Eyebrow = styled.p`
+  margin: 0 0 0.75rem;
+  color: #5eead4;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+`;
+
+const Title = styled.h1`
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+`;
+
+const Description = styled.p`
+  margin: 1rem auto 0;
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1.7;
+`;
+
+const Form = styled.form`
+  display: grid;
+  gap: 1.25rem;
+  max-width: 650px;
+  margin: 0 auto;
+`;
+
+const Row = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @media (max-width: 650px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const Field = styled.div`
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+`;
+
+const Label = styled.label`
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+`;
+
+const sharedFieldStyles = `
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 0.8rem;
+  box-sizing: border-box;
+  background: rgba(2, 6, 23, 0.55);
+  color: #f8fafc;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+
+  &::placeholder {
+    color: #64748b;
+  }
+
+  &:hover {
+    border-color: rgba(148, 163, 184, 0.4);
+  }
+
+  &:focus {
+    border-color: #5eead4;
+    background: rgba(2, 6, 23, 0.75);
+    box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
+  }
+`;
+
+const Input = styled.input`
+  ${sharedFieldStyles}
+`;
+
+const TextArea = styled.textarea`
+  ${sharedFieldStyles}
+
+  min-height: 170px;
+  resize: vertical;
+`;
+
+const SubmitButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.4rem;
+  border: none;
+  border-radius: 0.8rem;
+  background: #5eead4;
+  color: #07111c;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #99f6e4;
+    box-shadow: 0 10px 30px rgba(94, 234, 212, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f8fafc;
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+`;
+
+const StatusMessage = styled.p<{ $success?: boolean }>`
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  color: ${({ $success }) => ($success ? "#5eead4" : "#fca5a5")};
+  font-size: 0.9rem;
+  text-align: center;
 `;
 
 export default function Contact() {
     const [status, setStatus] = useState("");
+    const [isSuccess, setIsSuccess] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        const formData = new FormData(event.currentTarget);
+        const form = event.currentTarget;
+        const formData = new FormData(form);
 
         formData.append(
             "access_key",
             "93f93da1-1ca5-417b-9a2e-f3f507aad7ba"
         );
 
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData,
-        });
+        setIsSubmitting(true);
+        setStatus("");
 
-        const data = await response.json();
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData,
+            });
 
-        if (data.success) {
-            setStatus("Message sent successfully!");
-            event.currentTarget.reset();
-        } else {
-            setStatus("Something went wrong.");
+            const data = await response.json();
+
+            if (data.success) {
+                setIsSuccess(true);
+                setStatus("Message sent successfully. I’ll get back to you soon.");
+                form.reset();
+            } else {
+                setIsSuccess(false);
+                setStatus("Something went wrong. Please try again.");
+            }
+        } catch {
+            setIsSuccess(false);
+            setStatus("Unable to send your message. Please try again later.");
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
     return (
-        <section>
-            <h2>Contact Me</h2>
+        <ContactSection>
+            <ContactCard>
+                <Header>
+                    <Eyebrow>Get in touch</Eyebrow>
 
-            <FormFlex onSubmit={onSubmit}>
+                    <Title>Let’s build something together.</Title>
 
-                <FormInput
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                />
+                    <Description>
+                        Have a project, opportunity, or question in mind? Send me a message
+                        and I’ll respond as soon as I can.
+                    </Description>
+                </Header>
 
-                <FormInput
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    required
-                />
+                <Form onSubmit={onSubmit}>
+                    <Row>
+                        <Field>
+                            <Label htmlFor="name">Name</Label>
+                            <Input
+                                id="name"
+                                type="text"
+                                name="name"
+                                placeholder="Your name"
+                                autoComplete="name"
+                                required
+                            />
+                        </Field>
 
-                <FormInput style={{paddingBottom: "60px"}}
-                    name="message"
-                    placeholder="Message"
-                    required
-                />
+                        <Field>
+                            <Label htmlFor="email">Email</Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autoComplete="email"
+                                required
+                            />
+                        </Field>
+                    </Row>
 
-                <FormButton type="submit">
-                    Send Message
-                </FormButton>
+                    <Field>
+                        <Label htmlFor="subject">Subject</Label>
+                        <Input
+                            id="subject"
+                            type="text"
+                            name="subject"
+                            placeholder="What would you like to discuss?"
+                            required
+                        />
+                    </Field>
 
-            </FormFlex>
+                    <Field>
+                        <Label htmlFor="message">Message</Label>
+                        <TextArea
+                            id="message"
+                            name="message"
+                            placeholder="Tell me a little about your project or idea..."
+                            required
+                        />
+                    </Field>
 
-            <p>{status}</p>
-        </section>
+                    <SubmitButton type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Sending..." : "Send Message"}
+                        {!isSubmitting && <span aria-hidden="true">↗</span>}
+                    </SubmitButton>
+                </Form>
+
+                <StatusMessage
+                    $success={isSuccess}
+                    role="status"
+                    aria-live="polite"
+                >
+                    {status}
+                </StatusMessage>
+            </ContactCard>
+        </ContactSection>
     );
 }
