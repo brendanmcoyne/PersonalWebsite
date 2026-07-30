@@ -1,102 +1,75 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { styled } from "styled-components";
 
-const StyledNavContainer = styled.div`
+const NavContainer = styled.nav`
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
+    top: 1.75rem;
+    left: 1.5rem;
     z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    padding: 0.4rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+
+    background: rgba(10, 15, 25, 0.72);
+    box-shadow:
+            0 12px 35px rgba(0, 0, 0, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    @media (max-width: 600px) {
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+`;
+
+const NavItem = styled(NavLink)`
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 2.75rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
     
-    @media (max-width: 1000px) {
-        position: static;
+
+    &:hover {
+        color: #f8fafc;
+        background: rgba(148, 163, 184, 0.1);
     }
-`;
-
-const StyledNav = styled.nav`
-    display: flex;
-    align-items: center;
-    padding: 6px 15px;
-    box-sizing: border-box;
-    flex-wrap: nowrap;
-
-    @media (max-width: 1000px) {
-        flex-direction: column;
-        align-items: center;
-        padding: 6px 10px;
-        gap: 0; 
-    }
-`;
-
-const LeftSection = styled.div`
-    background-color: white;
-    margin-left: 40px;
-    margin-top: 40px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    border-radius: 900px;
-
-    @media (max-width: 1000px) {
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-        gap: 4px;
-    }
-`;
-
-const StyledList = styled.ul`
-    list-style-type: none;
-    display: flex;
-    flex-direction: row;
-    gap: 3px;
-    padding: 0;
-    margin: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-        display: none;
+    
+    &.active {
+        color: #07111c;
+        background: #5eead4;
+        box-shadow: 0 5px 18px rgba(94, 234, 212, 0.2);
     }
 
-    @media (max-width: 1000px) {
-        justify-content: center;
-        width: 100%;
-    }
-`;
-
-const StyledLink = styled.li`
-    font-size: 1.1rem;
-    padding: 6px 14px;
-    text-align: center;
-
-    a {
-        color: gray;
-        text-decoration: none;
-        font-weight: bold;
-        height: 100%;
-        &:hover {
-            color: lightgray;
-        }
+    @media (max-width: 600px) {
+        min-height: 2.5rem;
+        padding: 0.55rem 0.8rem;
+        font-size: 0.85rem;
     }
 `;
 
 export default function Nav() {
     return (
-        <StyledNavContainer>
-            <StyledNav>
-                <LeftSection>
-                    <StyledList>
-                        <StyledLink><Link to="/">Home</Link></StyledLink>
-                        <StyledLink><Link to="/Projects">Projects</Link></StyledLink>
-                        <StyledLink><Link to="/Contact">Contact</Link></StyledLink>
-                    </StyledList>
-                </LeftSection>
-            </StyledNav>
-        </StyledNavContainer>
+        <NavContainer aria-label="Primary navigation">
+            <NavItem to="/" end>Home</NavItem>
+            <NavItem to="/projects">Projects</NavItem>
+            <NavItem to="/contact">Contact</NavItem>
+        </NavContainer>
     );
 }
-

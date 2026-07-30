@@ -1,11 +1,6 @@
 import { styled } from "styled-components";
-import {
-    createBrowserRouter,
-    Link,
-    Route,
-    RouterProvider,
-    Routes,
-} from "react-router-dom";
+import {createBrowserRouter, Link, Route, RouterProvider, Routes,} from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import Nav from "./components/Nav";
 import Projects from "./components/Projects";
@@ -430,6 +425,158 @@ const ContactBannerDescription = styled.p`
   line-height: 1.7;
 `;
 
+type AnimatedIntroductionProps = {
+    $isHighlighted: boolean;
+    $isBold: boolean;
+};
+
+const AnimatedIntroduction = styled.span<AnimatedIntroductionProps>`
+    position: relative;
+    display: inline-block;
+    min-height: 1em;
+    font-weight: ${({ $isBold }) => ($isBold ? 800 : 400)};
+    transition: none;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -0.04em -0.08em;
+        z-index: -1;
+        background: #0078D7;
+        transform: scaleX(
+                ${({ $isHighlighted }) => ($isHighlighted ? 1 : 0)}
+        );
+        transform-origin: left;
+        transition: transform 180ms ease-out;
+    }
+`;
+
+const TypingCursor = styled.span`
+  display: inline-block;
+  width: 0.07em;
+  height: 0.82em;
+  margin-left: 0.08em;
+  background: currentColor;
+  vertical-align: -0.03em;
+  animation: cursorBlink 700ms steps(1) infinite;
+
+  @keyframes cursorBlink {
+    0%,
+    45% {
+      opacity: 1;
+    }
+
+    46%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+let hasHeroAnimationPlayed = false;
+
+function AnimatedHeroIntroduction() {
+    const fullText = "Hi, I’m Brendan.";
+    const [shouldAnimate] = useState(() => !hasHeroAnimationPlayed);
+
+    const [displayedText, setDisplayedText] = useState(
+        shouldAnimate ? "" : fullText
+    );
+    const [isHighlighted, setIsHighlighted] = useState(false);
+    const [isBold, setIsBold] = useState(!shouldAnimate);
+    const [isFinished, setIsFinished] = useState(!shouldAnimate);
+
+    useEffect(() => {
+        if (!shouldAnimate) {
+            return;
+        }
+
+        hasHeroAnimationPlayed = true;
+
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (prefersReducedMotion) {
+            const reducedMotionTimeout = window.setTimeout(() => {
+                setDisplayedText(fullText);
+                setIsBold(true);
+                setIsFinished(true);
+            }, 0);
+
+            return () => {
+                window.clearTimeout(reducedMotionTimeout);
+            };
+        }
+
+        let characterIndex = 0;
+
+        let highlightTimeout:
+            | ReturnType<typeof window.setTimeout>
+            | undefined;
+        let boldTimeout:
+            | ReturnType<typeof window.setTimeout>
+            | undefined;
+        let finishTimeout:
+            | ReturnType<typeof window.setTimeout>
+            | undefined;
+
+        const typingInterval = window.setInterval(() => {
+            characterIndex += 1;
+            setDisplayedText(fullText.slice(0, characterIndex));
+
+            if (characterIndex >= fullText.length) {
+                window.clearInterval(typingInterval);
+
+                highlightTimeout = window.setTimeout(() => {
+                    setIsHighlighted(true);
+                }, 450);
+
+                boldTimeout = window.setTimeout(() => {
+                    setIsBold(true);
+                }, 1000);
+
+                finishTimeout = window.setTimeout(() => {
+                    setIsHighlighted(false);
+                    setIsFinished(true);
+                }, 1300);
+            }
+        }, 90);
+
+        return () => {
+            window.clearInterval(typingInterval);
+
+            if (highlightTimeout !== undefined) {
+                window.clearTimeout(highlightTimeout);
+            }
+
+            if (boldTimeout !== undefined) {
+                window.clearTimeout(boldTimeout);
+            }
+
+            if (finishTimeout !== undefined) {
+                window.clearTimeout(finishTimeout);
+            }
+        };
+    }, [shouldAnimate]);
+
+    return (
+        <AnimatedIntroduction
+            $isHighlighted={isHighlighted}
+            $isBold={isBold}
+            aria-label={fullText}
+        >
+            <span aria-hidden="true">{displayedText}</span>
+
+            {!isFinished && <TypingCursor aria-hidden="true" />}
+        </AnimatedIntroduction>
+    );
+}
+
 function Home() {
     return (
         <HomePage>
@@ -443,7 +590,8 @@ function Home() {
                     </Availability>
 
                     <HeroTitle>
-                        Hi, I’m Brendan.
+                        <AnimatedHeroIntroduction />
+
                         <MutedTitle>
                             I build software that turns ideas into useful experiences.
                         </MutedTitle>
