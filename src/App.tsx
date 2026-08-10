@@ -1,10 +1,11 @@
 import { styled } from "styled-components";
-import {createBrowserRouter, Link, Route, RouterProvider, Routes,} from "react-router-dom";
+import {createBrowserRouter, Link, Route, RouterProvider, Routes, useLocation,} from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Nav from "./components/Nav";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
+import Research from "./components/Research";
 
 const skills = [
     "React",
@@ -16,6 +17,7 @@ const skills = [
     "CSS",
     "Java",
     "C#",
+    "SQL",
 ];
 
 const Background = styled.div`
@@ -479,6 +481,26 @@ const TypingCursor = styled.span`
 
 let hasHeroAnimationPlayed = false;
 
+const PageTransition = styled.div`
+  animation: slidePageIn 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes slidePageIn {
+    from {
+      opacity: 0;
+      transform: translateX(35px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
 function AnimatedHeroIntroduction() {
     const fullText = "Hi, I’m Brendan.";
     const [shouldAnimate] = useState(() => !hasHeroAnimationPlayed);
@@ -624,7 +646,7 @@ function Home() {
                         </ExternalLink>
 
                         <ExternalLink
-                            href="https://www.linkedin.com/in/brendan-coyne-756505283"
+                            href="https://www.linkedin.com/in/brendanmcoyne/"
                             target="_blank"
                             rel="noreferrer"
                         >
@@ -784,15 +806,20 @@ function Home() {
 }
 
 function Root() {
+    const location = useLocation();
+
     return (
         <Background>
             <Nav />
 
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/contact" element={<Contact />} />
-            </Routes>
+            <PageTransition key={location.pathname}>
+                <Routes location={location}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/research" element={<Research />} />
+                </Routes>
+            </PageTransition>
         </Background>
     );
 }

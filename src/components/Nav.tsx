@@ -14,7 +14,6 @@ const NavContainer = styled.nav`
     padding: 0.4rem;
     border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 999px;
-
     background: rgba(10, 15, 25, 0.72);
     box-shadow:
             0 12px 35px rgba(0, 0, 0, 0.28),
@@ -35,7 +34,6 @@ const NavItem = styled(NavLink)`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 2.75rem;
     padding: 0.35rem 1rem;
     border-radius: 999px;
@@ -44,13 +42,12 @@ const NavItem = styled(NavLink)`
     font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;
-    
 
     &:hover {
         color: #f8fafc;
         background: rgba(148, 163, 184, 0.1);
     }
-    
+
     &.active {
         color: #07111c;
         background: #5eead4;
@@ -59,17 +56,29 @@ const NavItem = styled(NavLink)`
 
     @media (max-width: 600px) {
         min-height: 2.5rem;
-        padding: 0.55rem 0.8rem;
-        font-size: 0.85rem;
+        padding: 0.55rem 0.7rem;
+        font-size: 0.8rem;
     }
 `;
 
 export default function Nav() {
     return (
         <NavContainer aria-label="Primary navigation">
-            <NavItem to="/" end>Home</NavItem>
-            <NavItem to="/projects">Projects</NavItem>
-            <NavItem to="/contact">Contact</NavItem>
+            <NavItem to="/" end>
+                Home
+            </NavItem>
+
+            <NavItem to="/projects">
+                Projects
+            </NavItem>
+
+            <NavItem to="/research">
+                Research
+            </NavItem>
+
+            <NavItem to="/contact">
+                Contact
+            </NavItem>
         </NavContainer>
     );
 }
