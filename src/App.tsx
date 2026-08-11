@@ -6,6 +6,7 @@ import Nav from "./components/Nav";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Research from "./components/Research";
+import LoadingScreen from './components/LoadingScreen';
 
 const skills = [
     "React",
@@ -832,5 +833,5 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-    return <RouterProvider router={router} />;
+    return <LoadingScreen />;
 }
