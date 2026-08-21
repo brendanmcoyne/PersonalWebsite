@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import PixelAnimation from "./PixelAnimation";
 
 type ResearchPaper = {
     title: string;
@@ -480,6 +481,8 @@ export default function Research() {
                                         </Topic>
                                     ))}
                                 </TopicList>
+
+                                <PixelAnimation type="paper" />
 
                                 <Links>
                                     <ResearchLink

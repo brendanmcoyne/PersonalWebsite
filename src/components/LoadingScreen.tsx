@@ -5,7 +5,7 @@ import * as THREE from 'three'
 
 function Coin() {
     const { scene } = useGLTF('/coyne.glb')
-    const coinRef = useRef<THREE.Group>(null)
+    const spinRef = useRef<THREE.Group>(null)
 
     useEffect(() => {
         scene.traverse((child) => {
@@ -15,7 +15,10 @@ function Coin() {
                     : [child.material]
 
                 materials.forEach((material) => {
-                    if (material instanceof THREE.MeshStandardMaterial || material instanceof THREE.MeshPhysicalMaterial) {
+                    if (
+                        material instanceof THREE.MeshStandardMaterial ||
+                        material instanceof THREE.MeshPhysicalMaterial
+                    ) {
                         material.color.set('#A67C2E')
                         material.metalness = 1
                         material.roughness = 0.45
@@ -27,13 +30,13 @@ function Coin() {
     }, [scene])
 
     useFrame((_, delta) => {
-        if (coinRef.current) {
-            coinRef.current.rotation.y += delta * 1.2
+        if (spinRef.current) {
+            spinRef.current.rotation.z += delta * 1.2
         }
     })
 
     return (
-        <group ref={coinRef}>
+        <group rotation={[Math.PI / 2, 0, 0]} ref={spinRef}>
             <primitive object={scene} />
         </group>
     )
@@ -41,17 +44,37 @@ function Coin() {
 
 export default function LoadingScreen() {
     return (
-        <div style={{position: 'fixed', inset: 0, width: '100vw', height: '100vh', background: '#111111', overflow: 'hidden',}}>
+        <div
+            style={{
+                position: 'fixed',
+                inset: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '32px',
+                background: '#111111',
+            }}
+        >
+            <div
+                style={{
+                    width: 'clamp(140px, 18vw, 240px)',
+                    height: 'clamp(140px, 18vw, 240px)',
+                }}
+            >
             <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
                 <ambientLight intensity={3} />
 
-                <directionalLight position={[5, 2, 5]} intensity={3}/>
+                <directionalLight position={[0, 0, 5]} intensity={3}/>
 
                 <Bounds fit clip observe margin={1.3}>
                     <Coin />
                 </Bounds>
 
             </Canvas>
+            </div>
+            <div style={{fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 500, color: '#D8C38A',}}>
+                Loading...
+            </div>
         </div>
     )
 }

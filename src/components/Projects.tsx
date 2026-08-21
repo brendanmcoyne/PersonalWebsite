@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import PixelAnimation from "./PixelAnimation";
+import Reveal from "./Reveal";
 
 type Project = {
     title: string;
@@ -8,6 +10,7 @@ type Project = {
     githubUrl?: string;
     liveUrl?: string;
     featured?: boolean;
+    animation: "rolls" | "baseball" | "network" | "data";
 };
 
 const Page = styled.main`
@@ -350,6 +353,7 @@ const GitHubButton = styled.a`
 const projects: Project[] = [
     {
         title: "Rolls Game Website",
+        animation: "rolls",
         description:
             "A full-stack collectible game where users earn images, track their progress, and trade collectibles with other players.",
         technologies: [
@@ -372,6 +376,7 @@ const projects: Project[] = [
     },
     {
         title: "Professional Baseball League Website",
+        animation: "baseball",
         description:
             "A responsive full-stack website for a community baseball league, featuring player statistics, authentication, and season data.",
         technologies: [
@@ -392,6 +397,7 @@ const projects: Project[] = [
     },
     {
         title: "LLM Distributed Protocols Research",
+        animation: "network",
         description:
             "Research exploring how large language models can recreate and reason about distributed-system protocols.",
         technologies: [
@@ -411,6 +417,7 @@ const projects: Project[] = [
     },
     {
         title: "Baseball Data Analysis Project",
+        animation: "data",
         description:
             "A data science project analyzing how Major League Baseball payroll spending relates to team performance, playoff appearances, and championship success across 26 seasons.",
         technologies: [
@@ -456,10 +463,12 @@ function Projects() {
 
                 <ProjectGrid>
                     {projects.map((project, index) => (
-                        <ProjectCard
+                        <Reveal
                             key={project.title}
-                            $featured={project.featured}
+                            direction={index % 2 === 0 ? "right" : "left"}
+                            delay={(index % 2) * 100}
                         >
+                            <ProjectCard $featured={project.featured}>
                             <CardTop>
                                 <ProjectNumber>
                                     {String(index + 1).padStart(2, "0")}
@@ -488,6 +497,8 @@ function Projects() {
                                 ))}
                             </Highlights>
 
+                            <PixelAnimation type={project.animation} />
+
                             <CardFooter>
                                 {project.githubUrl && (
                                     <ProjectLink
@@ -511,7 +522,8 @@ function Projects() {
                                     </ProjectLink>
                                 )}
                             </CardFooter>
-                        </ProjectCard>
+                            </ProjectCard>
+                        </Reveal>
                     ))}
                 </ProjectGrid>
 

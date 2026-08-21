@@ -6,7 +6,9 @@ import Nav from "./components/Nav";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Research from "./components/Research";
-import LoadingScreen from './components/LoadingScreen';
+import PixelSign from "./components/PixelSign";
+import Reveal from "./components/Reveal";
+import AnimatedBackground from "./components/AnimatedBackground";
 
 const skills = [
     "React",
@@ -22,7 +24,16 @@ const skills = [
 ];
 
 const Background = styled.div`
-  min-height: 100vh;
+    position: relative;
+    min-height: 100vh;
+    background: transparent;
+    isolation: isolate;
+`;
+
+const SiteContent = styled.div`
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
 `;
 
 const HomePage = styled.main`
@@ -658,30 +669,39 @@ function Home() {
                             Email ↗
                         </ExternalLink>
                     </QuickLinks>
+
+                    <PixelSign />
                 </HeroContent>
             </Hero>
 
             <AboutSection>
-                <SectionLabel>About Me</SectionLabel>
+                <Reveal direction="down">
+                    <SectionLabel>About Me</SectionLabel>
+                </Reveal>
 
                 <AboutGrid>
-                    <SectionTitle>
-                        Building thoughtful software through creativity and problem solving.
-                    </SectionTitle>
+                    <Reveal direction="right" delay={100}>
+                        <SectionTitle>
+                            Building thoughtful software through creativity and problem solving.
+                        </SectionTitle>
+                    </Reveal>
 
-                    <AboutText>
-                        <p>
-                            My work includes responsive React applications, backend systems,
-                            data pipelines, authentication, artificial intelligence, and
-                            distributed-systems research.
-                        </p>
+                    <Reveal direction="left" delay={200}>
+                        <AboutText>
+                            <p>
+                                My work includes responsive React applications,
+                                backend systems, data pipelines, authentication,
+                                artificial intelligence, and distributed-systems
+                                research.
+                            </p>
 
-                        <p>
-                            I enjoy taking a complex problem, breaking it into smaller pieces,
-                            and building a solution that is reliable, approachable, and easy
-                            to use.
-                        </p>
-                    </AboutText>
+                            <p>
+                                I enjoy taking a complex problem, breaking it into
+                                smaller pieces, and building a solution that is
+                                reliable, approachable, and easy to use.
+                            </p>
+                        </AboutText>
+                    </Reveal>
                 </AboutGrid>
             </AboutSection>
 
@@ -777,8 +797,15 @@ function Home() {
                 </SkillsHeader>
 
                 <SkillList>
-                    {skills.map((skill) => (
-                        <Skill key={skill}>{skill}</Skill>
+                    {skills.map((skill, index) => (
+                        <Reveal
+                            key={skill}
+                            direction="up"
+                            delay={index * 60}
+                            distance={15}
+                        >
+                            <Skill>{skill}</Skill>
+                        </Reveal>
                     ))}
                 </SkillList>
             </SkillsSection>
@@ -811,16 +838,20 @@ function Root() {
 
     return (
         <Background>
-            <Nav />
+            <AnimatedBackground />
 
-            <PageTransition key={location.pathname}>
-                <Routes location={location}>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/projects" element={<Projects />} />
-                    <Route path="/contact" element={<Contact />} />
-                    <Route path="/research" element={<Research />} />
-                </Routes>
-            </PageTransition>
+            <SiteContent>
+                <Nav />
+
+                <PageTransition key={location.pathname}>
+                    <Routes location={location}>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/projects" element={<Projects />} />
+                        <Route path="/contact" element={<Contact />} />
+                        <Route path="/research" element={<Research />} />
+                    </Routes>
+                </PageTransition>
+            </SiteContent>
         </Background>
     );
 }
@@ -833,5 +864,5 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-    return <LoadingScreen />;
+    return <RouterProvider router={router} />;
 }
