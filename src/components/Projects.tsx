@@ -90,6 +90,7 @@ const ProjectGrid = styled.section`
 
 const ProjectCard = styled.article<{ $featured?: boolean }>`
     position: relative;
+    isolation: isolate;
     display: flex;
     min-height: ${({ $featured }) => ($featured ? "540px" : "500px")};
     flex-direction: column;
@@ -101,7 +102,6 @@ const ProjectCard = styled.article<{ $featured?: boolean }>`
     border-radius: 1.4rem;
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)), rgba(15, 23, 42, 0.48);
     box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
-    backdrop-filter: blur(18px);
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 
     ${({ $featured }) => $featured && `

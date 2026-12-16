@@ -1,7 +1,8 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation";
 
 type ResearchPaper = {
+    animations: ("network" | "verification" | "masking" | "trajectory")[];
     title: string;
     description: string;
     context: string;
@@ -15,6 +16,59 @@ type ResearchPaper = {
     presentation: string;
     presentationUrl: string;
 };
+
+type LinkColor = "cyan" | "pink" | "gold";
+
+const linkColors = {
+    cyan: {
+        lit: "#c9faff",
+        glow: "#00dfff",
+        off: "#24363b",
+        duration: 9,
+        delay: -3
+    },
+    pink: {
+        lit: "#fff0f8",
+        glow: "#ff279c",
+        off: "#503044",
+        duration: 13,
+        delay: -5
+    },
+    gold: {
+        lit: "#fff4bd",
+        glow: "#ffc52e",
+        off: "#514321",
+        duration: 17,
+        delay: -8
+    }
+};
+
+const flicker = ($color: LinkColor) => keyframes`
+    0%, 43%, 45%, 47%, 83%, 85%, 100% {
+        color: ${linkColors[$color].lit};
+
+        border-color: ${linkColors[$color].lit};
+
+        text-shadow:
+            0 0 4px ${linkColors[$color].glow},
+            0 0 10px ${linkColors[$color].glow};
+
+        box-shadow:
+            0 0 5px ${linkColors[$color].glow},
+            0 0 14px ${linkColors[$color].glow},
+            inset 0 0 5px ${linkColors[$color].glow};
+    }
+
+    42%, 44%, 46%, 82%, 84% {
+        color: ${linkColors[$color].off};
+
+        border-color: ${linkColors[$color].off};
+
+        text-shadow: none;
+
+        box-shadow: none;
+    }
+`;
 
 const Page = styled.main`
     position: relative;
@@ -69,26 +123,10 @@ const ResearchCard = styled.article`
     border-radius: 1.5rem;
 
     background:
-            linear-gradient(
-                    145deg,
-                    rgba(255, 255, 255, 0.055),
-                    rgba(255, 255, 255, 0.015)
-            ),
-            rgba(15, 23, 42, 0.52);
+            linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)), rgba(15, 23, 42, 0.52);
 
     box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
-    backdrop-filter: blur(18px);
-
-    transition:
-            transform 180ms ease,
-            border-color 180ms ease,
-            box-shadow 180ms ease;
-
-    &:hover {
-        transform: translateY(-3px);
-        border-color: rgba(94, 234, 212, 0.4);
-        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
-    }
+    
 `;
 
 const ResearchMeta = styled.div`
@@ -192,48 +230,97 @@ const Collaborators = styled.p`
 `;
 
 const Links = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    margin-top: 2rem;
+    gap: 1.5rem;
+
+    width: 100%;
+    max-width: 800px;
+
+    margin: 2rem auto 0;
     padding-top: 1.5rem;
 
     border-top: 1px solid rgba(148, 163, 184, 0.12);
+
+    @media (max-width: 700px) {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
 `;
 
-const ResearchLink = styled.a`
+const ResearchLink = styled.a<{ $color: LinkColor }>`
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    padding: 0.7rem 1rem;
+    padding: 0.8rem 1.2rem;
 
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 0.7rem;
+    border: 2px solid ${({ $color }) => linkColors[$color].lit};
+    border-radius: 0.5rem;
 
-    background: rgba(148, 163, 184, 0.05);
+    background: transparent;
 
-    color: #f8fafc;
-    font-size: 0.85rem;
-    font-weight: 700;
+    color: ${({ $color }) => linkColors[$color].lit};
+
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     text-decoration: none;
 
-    transition:
-        color 160ms ease,
-        border-color 160ms ease,
-        background 160ms ease,
-        transform 160ms ease;
+    width: 100%;
+    min-height: 54px;
+    box-sizing: border-box;
+    text-align: center;
+    
+    text-shadow:
+        0 0 4px ${({ $color }) => linkColors[$color].glow},
+        0 0 10px ${({ $color }) => linkColors[$color].glow};
 
-    &:hover {
-        color: #5eead4;
-        border-color: rgba(94, 234, 212, 0.4);
-        background: rgba(94, 234, 212, 0.06);
-        transform: translateY(-1px);
+    box-shadow:
+        0 0 5px ${({ $color }) => linkColors[$color].glow},
+        0 0 14px ${({ $color }) => linkColors[$color].glow},
+        inset 0 0 5px ${({ $color }) => linkColors[$color].glow};
+
+    animation:
+        ${({ $color }) => flicker($color)}
+        ${({ $color }) => linkColors[$color].duration}s
+        steps(1, end)
+        infinite;
+
+    animation-delay:
+        ${({ $color }) => linkColors[$color].delay}s;
+
+    &:hover,
+    &:focus-visible {
+        animation: none;
+
+        color: ${({ $color }) => linkColors[$color].lit};
+
+        border-color: ${({ $color }) => linkColors[$color].lit};
+
+        background: ${({ $color }) => linkColors[$color].glow}15;
+
+        box-shadow:
+            0 0 8px ${({ $color }) => linkColors[$color].glow},
+            0 0 22px ${({ $color }) => linkColors[$color].glow},
+            inset 0 0 9px ${({ $color }) => linkColors[$color].glow};
+    }
+
+    &:focus-visible {
+        outline: 2px solid ${({ $color }) => linkColors[$color].lit};
+        outline-offset: 5px;
     }
 
     @media (max-width: 500px) {
         width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 `;
 
@@ -268,8 +355,33 @@ const Contribution = styled.li`
     }
 `;
 
+const AnimationRow = styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+    gap: 2rem;
+
+    margin-top: 2rem;
+    padding-top: 1rem;
+
+    border-top: 1px solid rgba(0, 223, 255, 0.15);
+
+    & > div {
+        border-top: none;
+        margin-top: 0;
+    }
+    
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+`;
+
 const paper: ResearchPaper[] = [
     {
+        animations: ["network", "verification"],
+
         title: "Testing LLM-Generated Distributed Protocol Code",
 
         description:
@@ -328,6 +440,8 @@ const paper: ResearchPaper[] = [
     },
 
     {
+        animations: ["masking", "trajectory"],
+
         title:
             "Ghost-Free SLAM: Recovering Static Scene Geometry in Crowded Dynamic Environments",
 
@@ -432,19 +546,12 @@ export default function Research() {
 
                                 {researchPaper.authors && (
                                     <>
-                                        <SectionHeading>
-                                            Collaborators
-                                        </SectionHeading>
-
-                                        <Collaborators>
-                                            {researchPaper.authors.join(", ")}
-                                        </Collaborators>
+                                        <SectionHeading>Collaborators</SectionHeading>
+                                        <Collaborators>{researchPaper.authors.join(", ")}</Collaborators>
                                     </>
                                 )}
 
-                                <SectionHeading>
-                                    My Contribution
-                                </SectionHeading>
+                                <SectionHeading>My Contribution</SectionHeading>
 
                                 <ContributionList>
                                     {researchPaper.contributions.map(
@@ -458,16 +565,12 @@ export default function Research() {
 
                                 {researchPaper.findings && (
                                     <>
-                                        <SectionHeading>
-                                            Key Findings
-                                        </SectionHeading>
+                                        <SectionHeading>Key Findings</SectionHeading>
 
                                         <ContributionList>
                                             {researchPaper.findings.map(
                                                 (finding) => (
-                                                    <Contribution key={finding}>
-                                                        {finding}
-                                                    </Contribution>
+                                                    <Contribution key={finding}>{finding}</Contribution>
                                                 )
                                             )}
                                         </ContributionList>
@@ -476,36 +579,41 @@ export default function Research() {
 
                                 <TopicList>
                                     {researchPaper.topics.map((topic) => (
-                                        <Topic key={topic}>
-                                            {topic}
-                                        </Topic>
+                                        <Topic key={topic}>{topic}</Topic>
                                     ))}
                                 </TopicList>
 
-                                <PixelAnimation type="paper" />
+                                <AnimationRow>
+                                    {researchPaper.animations.map((animation) => (
+                                        <PixelAnimation key={animation} type={animation}/>
+                                    ))}
+                                </AnimationRow>
 
                                 <Links>
                                     <ResearchLink
+                                        $color="cyan"
                                         href={researchPaper.paperUrl}
                                         target="_blank"
                                         rel="noreferrer"
                                     >
-                                        Read Paper ↗
+                                        Read Paper
                                     </ResearchLink>
 
                                     <ResearchLink
+                                        $color="pink"
                                         href={researchPaper.presentationUrl}
                                         download
                                     >
-                                        Download Presentation ↓
+                                        Download Presentation
                                     </ResearchLink>
 
                                     <ResearchLink
+                                        $color="gold"
                                         href={researchPaper.codeUrl}
                                         target="_blank"
                                         rel="noreferrer"
                                     >
-                                        View Code ↗
+                                        View Code
                                     </ResearchLink>
                                 </Links>
                             </ResearchBody>
