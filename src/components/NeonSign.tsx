@@ -9,14 +9,23 @@ const borderIgnition = keyframes`
     30%, 48% {
         border-color: #c9faff;
 
-        box-shadow: 0 0 5px #00dfff, inset 0 0 10px #00dfff, inset 0 0 30px #00dfff88;
+        box-shadow: 
+                0 0 5px #00dfff, 
+                inset 0 0 10px #00dfff, 
+                inset 0 0 30px #00dfff88;
     }
 
     60%, 100% {
         border-color: #c9faff;
 
-        box-shadow: 0 0 4px #ffffff, 0 0 10px #00dfff, 0 0 20px #00dfff55,
-        inset 0 0 8px #00dfff, inset 0 0 20px #00dfff, inset 0 0 45px #00dfff88, inset 0 0 80px #00dfff33;
+        box-shadow: 
+                0 0 4px #ffffff, 
+                0 0 10px #00dfff, 
+                0 0 20px #00dfff55,
+                inset 0 0 8px #00dfff, 
+                inset 0 0 20px #00dfff, 
+                inset 0 0 45px #00dfff88, 
+                inset 0 0 80px #00dfff33;
     }
 `;
 
@@ -85,12 +94,12 @@ const Sign = styled.div`
 
     box-shadow:
             0 0 4px #ffffff,
-            0 0 10px #00dfff,
-            0 0 20px #00dfff55,
-            inset 0 0 8px #00dfff,
-            inset 0 0 20px #00dfff,
-            inset 0 0 45px #00dfff88,
-            inset 0 0 80px #00dfff33;
+            0 0 10px #00dfff,         //outer glow
+            0 0 20px #00dfff55,       //outer glow
+            inset 0 0 8px #00dfff,    //inner glow
+            inset 0 0 20px #00dfff,   //inner glow
+            inset 0 0 45px #00dfff88, //soft inner glow
+            inset 0 0 80px #00dfff33; //faint glow
 
     animation: ${borderIgnition} 1.4s linear both;
 
@@ -119,10 +128,10 @@ const NeonText = styled.h1`
 
     text-shadow:
             0 0 2px #ffffff,
-            0 0 5px #ff279c,
-            0 0 12px #ff279c,
-            0 0 25px #ff279c,
-            0 0 45px #ff279c77;
+            0 0 5px #ff279c,    //glow
+            0 0 12px #ff279c,   //glow
+            0 0 25px #ff279c,   //glow
+            0 0 45px #ff279c77; //powered off color
 
     animation: ${textIgnition} 2.3s linear both;
 

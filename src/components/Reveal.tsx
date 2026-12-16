@@ -60,17 +60,10 @@ const Wrapper = styled.div<{
     }
 `;
 
-export default function Reveal({
-                                   children,
-                                   direction = "up",
-                                   delay = 0,
-                                   distance = 30,
-                               }: RevealProps) {
+export default function Reveal({children, direction = "up", delay = 0, distance = 30}: RevealProps) {
     const elementRef = useRef<HTMLDivElement>(null);
 
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const [visible, setVisible] = useState(prefersReducedMotion);
 
