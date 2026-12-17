@@ -1,5 +1,6 @@
 import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation";
+import { Sign, NeonText } from "./NeonStyles"
 
 type ResearchPaper = {
     animations: ("network" | "verification" | "masking" | "trajectory")[];
@@ -61,11 +62,8 @@ const flicker = ($color: LinkColor) => keyframes`
 
     42%, 44%, 46%, 82%, 84% {
         color: ${linkColors[$color].off};
-
         border-color: ${linkColors[$color].off};
-
         text-shadow: none;
-
         box-shadow: none;
     }
 `;
@@ -99,15 +97,6 @@ const Content = styled.div`
     @media (max-width: 700px) {
         padding: 6rem 0 4rem;
     }
-`;
-
-const Eyebrow = styled.p`
-    margin: 0 0 1rem;
-    color: #5eead4;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
 `;
 
 const ResearchList = styled.section`
@@ -160,31 +149,16 @@ const Topic = styled.span`
 `;
 
 const Header = styled.header`
-    max-width: 900px;
-    margin-bottom: 4.5rem;
-`;
-
-const Title = styled.h1`
-    max-width: 820px;
-    margin: 0;
-
-    font-size: clamp(3rem, 6vw, 5.25rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
-
-    color: #f8fafc;
-`;
-
-const AccentText = styled.span`
-    color: #94a3b8;
+    max-width: 850px;
+    margin: 0 auto 4rem;
+    text-align: center;
 `;
 
 const Introduction = styled.p`
     max-width: 720px;
-    margin: 1.75rem 0 0;
-
+    margin: 1.75rem auto 0;
     color: #a8b3c5;
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    font-size: clamp(1rem, 2vw, 1.15rem);
     line-height: 1.8;
 `;
 
@@ -508,14 +482,9 @@ export default function Research() {
 
             <Content>
                 <Header>
-                    <Eyebrow>Research</Eyebrow>
-
-                    <Title>
-                        Research into
-                        <AccentText>
-                            {" "}complex systems and intelligent software.
-                        </AccentText>
-                    </Title>
+                    <Sign>
+                        <NeonText>Research</NeonText>
+                    </Sign>
 
                     <Introduction>
                         My research interests include distributed systems,
@@ -536,13 +505,8 @@ export default function Research() {
                             </ResearchMeta>
 
                             <ResearchBody>
-                                <ResearchTitle>
-                                    {researchPaper.title}
-                                </ResearchTitle>
-
-                                <Description>
-                                    {researchPaper.description}
-                                </Description>
+                                <ResearchTitle>{researchPaper.title}</ResearchTitle>
+                                <Description>{researchPaper.description}</Description>
 
                                 {researchPaper.authors && (
                                     <>
@@ -590,29 +554,15 @@ export default function Research() {
                                 </AnimationRow>
 
                                 <Links>
-                                    <ResearchLink
-                                        $color="cyan"
-                                        href={researchPaper.paperUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
+                                    <ResearchLink $color="cyan" href={researchPaper.paperUrl} target="_blank" rel="noreferrer">
                                         Read Paper
                                     </ResearchLink>
 
-                                    <ResearchLink
-                                        $color="pink"
-                                        href={researchPaper.presentationUrl}
-                                        download
-                                    >
+                                    <ResearchLink $color="pink" href={researchPaper.presentationUrl} download>
                                         Download Presentation
                                     </ResearchLink>
 
-                                    <ResearchLink
-                                        $color="gold"
-                                        href={researchPaper.codeUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
+                                    <ResearchLink $color="gold" href={researchPaper.codeUrl} target="_blank" rel="noreferrer">
                                         View Code
                                     </ResearchLink>
                                 </Links>

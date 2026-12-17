@@ -1,5 +1,5 @@
 import { styled } from "styled-components";
-import {createBrowserRouter, Link, Route, RouterProvider, Routes, useLocation,} from "react-router-dom";
+import { createBrowserRouter, Link, Route, RouterProvider, Routes, useLocation } from "react-router-dom";
 
 import Nav from "./components/Nav";
 import Projects from "./components/Projects";

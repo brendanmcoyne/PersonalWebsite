@@ -6,6 +6,7 @@ type PixelAnimationProps = {
     type:
         | "rolls"
         | "baseball"
+        | "football"
         | "network"
         | "data"
         | "paper"
@@ -119,6 +120,81 @@ const AnimatedTube = styled(Tube)<{ $frame: number; $duration: number }>`
                 $frame === 0 ? `drop-shadow(0 0 4px ${colors[$color].glow})` : "none"};
     }
 `;
+
+// FANTASY COLLEGE FOOTBALL
+
+function FootballShape() {
+    return (
+        <>
+            {/* Football outline */}
+            <path d="
+                M -17 0
+                Q 0 -22 17 0
+                Q 0 22 -17 0
+                Z
+            " />
+
+            {/* Horizontal lace */}
+            <path d="M -8 0 H 8" />
+
+            {/* Vertical laces */}
+            <path d="M -5 -4 V 4" />
+            <path d="M 0 -4 V 4" />
+            <path d="M 5 -4 V 4" />
+        </>
+    );
+}
+
+function FootballSign() {
+    const positions = [
+        { x: 30, y: 80, rotation: -55 },
+        { x: 100, y: 35, rotation: -25 },
+        { x: 175, y: 20, rotation: 10 },
+        { x: 255, y: 35, rotation: 35 },
+    ];
+
+    return (
+        <>
+            {/* Football field */}
+            <Tube $color="green">
+                <path d="M 10 100 H 290" />
+
+                {[30, 70, 110, 150, 190, 230, 270].map((x) => (
+                    <path
+                        key={x}
+                        d={`M ${x} 100 V 94`}
+                    />
+                ))}
+            </Tube>
+
+            {/* Goalpost */}
+            <Tube $color="cyan">
+                <path d="
+                    M 255 100
+                    V 63
+                    H 225
+                    V 10
+
+                    M 255 63
+                    H 285
+                    V 10
+                " />
+            </Tube>
+
+            {/* Football positions */}
+            {positions.map((position, index) => (
+                <AnimatedTube key={index} $color="gold" $frame={index} $duration={2.4}>
+                    <g transform={`
+                        translate(${position.x}, ${position.y})
+                        rotate(${position.rotation})
+                    `}>
+                        <FootballShape />
+                    </g>
+                </AnimatedTube>
+            ))}
+        </>
+    );
+}
 
 // Rolls
 
@@ -572,6 +648,7 @@ function TrajectorySign() {
 
 export default function PixelAnimation({ type }: PixelAnimationProps) {
     const signs: Record<PixelAnimationProps["type"], ReactNode> = {
+        football: <FootballSign/>,
         rolls: <RollsSign />,
         baseball: <BaseballSign />,
         network: <NetworkSign />,

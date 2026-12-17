@@ -1,6 +1,7 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation";
 import Reveal from "./Reveal";
+import { Sign, NeonText } from "./NeonStyles"
 
 type Project = {
     title: string;
@@ -8,10 +9,67 @@ type Project = {
     technologies: string[];
     highlights: string[];
     githubUrl?: string;
-    liveUrl?: string;
+    liveUrl: string;
     featured?: boolean;
-    animation: "rolls" | "baseball" | "network" | "data";
+    animation: "rolls" | "baseball" | "football" | "data";
 };
+
+type LinkColor = "gold" | "cyan" | "pink" | "green";
+
+const linkColors = {
+    gold: {
+        lit: "#fff4bd",
+        glow: "#ffc52e",
+        off: "#514321",
+        duration: 9,
+        delay: -3
+    },
+    cyan: {
+        lit: "#c9faff",
+        glow: "#00dfff",
+        off: "#24363b",
+        duration: 13,
+        delay: -5
+    },
+    pink: {
+        lit: "#fff0f8",
+        glow: "#ff279c",
+        off: "#503044",
+        duration: 17,
+        delay: -8
+    },
+    green: {
+        lit: "#d5ffe2",
+        glow: "#20ff69",
+        off: "#243c2b",
+        duration: 19,
+        delay: -6
+    },
+};
+
+const Flicker = ($color: LinkColor) => keyframes`
+    0%, 43%, 45%, 47%, 83%, 85%, 100% {
+        color: ${linkColors[$color].lit};
+
+        border-color: ${linkColors[$color].lit};
+
+        text-shadow:
+            0 0 4px ${linkColors[$color].glow},
+            0 0 10px ${linkColors[$color].glow};
+
+        box-shadow:
+            0 0 5px ${linkColors[$color].glow},
+            0 0 14px ${linkColors[$color].glow},
+            inset 0 0 5px ${linkColors[$color].glow};
+    }
+
+    42%, 44%, 46%, 82%, 84% {
+        color: ${linkColors[$color].off};
+        border-color: ${linkColors[$color].off};
+        text-shadow: none;
+        box-shadow: none;
+    }
+`;
 
 const Page = styled.main`
     position: relative;
@@ -46,33 +104,13 @@ const Content = styled.div`
 
 const Header = styled.header`
     max-width: 850px;
-    margin-bottom: 4rem;
-`;
-
-const Eyebrow = styled.p`
-    margin: 0 0 1rem;
-    color: #5eead4;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-`;
-
-const Title = styled.h1`
-    max-width: 900px;
-    margin: 0;
-    font-size: clamp(2.75rem, 7vw, 5.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
-`;
-
-const AccentText = styled.span`
-    color: #94a3b8;
+    margin: 0 auto 4rem;
+    text-align: center;
 `;
 
 const Introduction = styled.p`
     max-width: 720px;
-    margin: 1.75rem 0 0;
+    margin: 1.75rem auto 0;
     color: #a8b3c5;
     font-size: clamp(1rem, 2vw, 1.15rem);
     line-height: 1.8;
@@ -120,12 +158,6 @@ const ProjectCard = styled.article<{ $featured?: boolean }>`
         pointer-events: none;
     }
 
-    &:hover {
-        transform: translateY(-6px);
-        border-color: rgba(94, 234, 212, 0.55);
-        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
-    }
-
     @media (max-width: 850px) {
         min-height: auto;
 
@@ -160,14 +192,39 @@ const ProjectNumber = styled.span`
 
 const FeaturedLabel = styled.span`
     padding: 0.45rem 0.8rem;
-    border: 1px solid rgba(94, 234, 212, 0.25);
-    border-radius: 999px;
-    background: rgba(94, 234, 212, 0.08);
-    color: #99f6e4;
-    font-size: 0.72rem;
-    font-weight: 700;
+
+    border: 1px solid #d5ffe2;
+    border-radius: 0.35rem;
+
+    background: transparent;
+
+    color: #d5ffe2;
+
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+
     letter-spacing: 0.08em;
     text-transform: uppercase;
+
+    text-shadow:
+            0 0 4px #20ff69,
+            0 0 10px #20ff69;
+
+    box-shadow:
+            0 0 5px #20ff69,
+            0 0 14px #20ff69,
+            inset 0 0 5px #20ff69;
+
+    animation:
+            ${Flicker("green")}
+            13s steps(1, end) infinite;
+
+    animation-delay: -3s;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
 `;
 
 const ProjectTitle = styled.h2`
@@ -245,30 +302,81 @@ const CardFooter = styled.div`
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
     margin-top: auto;
     padding-top: 1.5rem;
     border-top: 1px solid rgba(148, 163, 184, 0.12);
 `;
 
-const ProjectLink = styled.a`
+const ProjectLink = styled.a<{ $color: LinkColor }>`
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    color: #f8fafc;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: color 160ms ease;
+    justify-content: center;
 
-    &:hover {
-        color: #5eead4;
+    width: 180px;
+    min-height: 54px;
+    padding: 0.8rem 1.2rem;
+    box-sizing: border-box;
+
+    border: 2px solid ${({ $color }) => linkColors[$color].lit};
+    border-radius: 0.5rem;
+
+    background: transparent;
+    color: ${({ $color }) => linkColors[$color].lit};
+
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+
+    text-shadow:
+        0 0 4px ${({ $color }) => linkColors[$color].glow},
+        0 0 10px ${({ $color }) => linkColors[$color].glow};
+
+    box-shadow:
+        0 0 5px ${({ $color }) => linkColors[$color].glow},
+        0 0 14px ${({ $color }) => linkColors[$color].glow},
+        inset 0 0 5px ${({ $color }) => linkColors[$color].glow};
+
+    animation:
+        ${({ $color }) => Flicker($color)}
+        ${({ $color }) => linkColors[$color].duration}s
+        steps(1, end)
+        infinite;
+
+    animation-delay:
+        ${({ $color }) => linkColors[$color].delay}s;
+
+    &:hover,
+    &:focus-visible {
+        animation: none;
+
+        background: ${({ $color }) => linkColors[$color].glow}15;
+
+        box-shadow:
+            0 0 8px ${({ $color }) => linkColors[$color].glow},
+            0 0 22px ${({ $color }) => linkColors[$color].glow},
+            inset 0 0 9px ${({ $color }) => linkColors[$color].glow};
     }
 
     &:focus-visible {
-        border-radius: 0.25rem;
-        outline: 2px solid #5eead4;
-        outline-offset: 4px;
+        outline: 2px solid ${({ $color }) => linkColors[$color].lit};
+        outline-offset: 5px;
+    }
+
+    @media (max-width: 500px) {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 `;
 
@@ -352,6 +460,30 @@ const GitHubButton = styled.a`
 
 const projects: Project[] = [
     {
+        title: "College Fantasy Football Website",
+        animation: "football",
+        description:
+            "A full-stack fantasy college football website that has custom leagues, multiplayer drafting, and statistics",
+        technologies: [
+            "React",
+            "Typescript",
+            "SQL",
+            "REST API",
+            "Testing",
+        ],
+        highlights: [
+            "Implemented a fully functioning fantasy football drafting system",
+            "Implemented draft turn management and unit selections",
+            "Built league management and free agency systems",
+            "Developed a FastAPI backend for football statistics",
+            "Scrap statistics live off of ESPN for real-time use",
+            "Integrated Supabase authentication and SQL data storage",
+        ],
+        githubUrl: "https://github.com/brendanmcoyne/FantasyCollegeFootball",
+        liveUrl: "https://fantasy-college-football.vercel.app/",
+        featured: true,
+    },
+    {
         title: "Rolls Game Website",
         animation: "rolls",
         description:
@@ -372,7 +504,6 @@ const projects: Project[] = [
         ],
         githubUrl: "https://github.com/brendanmcoyne/Rolls",
         liveUrl: "#",
-        featured: true,
     },
     {
         title: "Professional Baseball League Website",
@@ -393,27 +524,7 @@ const projects: Project[] = [
             "Optimized the interface for desktop and mobile devices",
         ],
         githubUrl: "https://github.com/brendanmcoyne/PMBL",
-        liveUrl: "#",
-    },
-    {
-        title: "LLM Distributed Protocols Research",
-        animation: "network",
-        description:
-            "Research exploring how large language models can recreate and reason about distributed-system protocols.",
-        technologies: [
-            "Python",
-            "Distributed Systems",
-            "LLMs",
-            "Prompt Engineering",
-            "Testing",
-        ],
-        highlights: [
-            "Implemented and tested several distributed-system protocols",
-            "Evaluated protocol correctness and fault tolerance",
-            "Investigated prompt-engineering strategies",
-            "Presented findings at the ACM PLDI conference",
-        ],
-        githubUrl: "https://github.com/brendanmcoyne",
+        liveUrl: "https://pmbl.vercel.app/",
     },
     {
         title: "Baseball Data Analysis Project",
@@ -435,8 +546,8 @@ const projects: Project[] = [
             "Created scatterplots, regression models, box plots, and cluster visualizations",
             "Added automated testing, Makefile commands, and a GitHub Actions workflow for reproducibility",
         ],
-        githubUrl:
-            "https://github.com/brendanmcoyne/Baseball-Data-Analysis-Project",
+        githubUrl: "https://github.com/brendanmcoyne/Baseball-Data-Analysis-Project",
+        liveUrl: "#",
     },
 ];
 
@@ -447,12 +558,9 @@ function Projects() {
 
             <Content>
                 <Header>
-                    <Eyebrow>Selected Work</Eyebrow>
-
-                    <Title>
-                        Projects that combine
-                        <AccentText> software, systems, and creativity.</AccentText>
-                    </Title>
+                    <Sign>
+                        <NeonText>Projects</NeonText>
+                    </Sign>
 
                     <Introduction>
                         A selection of applications and research projects I have worked on,
@@ -499,29 +607,29 @@ function Projects() {
 
                             <PixelAnimation type={project.animation} />
 
-                            <CardFooter>
-                                {project.githubUrl && (
-                                    <ProjectLink
-                                        href={project.githubUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
-                                        View Code
-                                        <Arrow aria-hidden="true">↗</Arrow>
-                                    </ProjectLink>
-                                )}
+                                <CardFooter>
+                                    {project.githubUrl && (
+                                        <ProjectLink
+                                            $color="gold"
+                                            href={project.githubUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            View Code
+                                        </ProjectLink>
+                                    )}
 
-                                {project.liveUrl && project.liveUrl !== "#" && (
-                                    <ProjectLink
-                                        href={project.liveUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
-                                        Live Site
-                                        <Arrow aria-hidden="true">↗</Arrow>
-                                    </ProjectLink>
-                                )}
-                            </CardFooter>
+                                    {project.liveUrl !== "#" && (
+                                        <ProjectLink
+                                            $color="pink"
+                                            href={project.liveUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            Live Site
+                                        </ProjectLink>
+                                    )}
+                                </CardFooter>
                             </ProjectCard>
                         </Reveal>
                     ))}
@@ -537,11 +645,7 @@ function Projects() {
                         </GitHubDescription>
                     </GitHubText>
 
-                    <GitHubButton
-                        href="https://github.com/brendanmcoyne"
-                        target="_blank"
-                        rel="noreferrer"
-                    >
+                    <GitHubButton href="https://github.com/brendanmcoyne" target="_blank" rel="noreferrer">
                         Visit GitHub
                         <Arrow aria-hidden="true">↗</Arrow>
                     </GitHubButton>
