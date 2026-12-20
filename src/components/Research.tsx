@@ -18,7 +18,7 @@ type ResearchPaper = {
     presentationUrl: string;
 };
 
-type LinkColor = "cyan" | "pink" | "gold";
+type LinkColor = "cyan" | "pink" | "gold" | "green";
 
 const linkColors = {
     cyan: {
@@ -41,7 +41,14 @@ const linkColors = {
         off: "#514321",
         duration: 17,
         delay: -8
-    }
+    },
+    green: {
+        lit: "#d5ffe2",
+        glow: "#20ff69",
+        off: "#243c2b",
+        duration: 19,
+        delay: -6
+    },
 };
 
 const flicker = ($color: LinkColor) => keyframes`
@@ -333,6 +340,7 @@ const AnimationRow = styled.div`
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
+    justify-content: center;
     align-items: center;
     gap: 2rem;
 

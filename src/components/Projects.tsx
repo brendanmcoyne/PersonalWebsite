@@ -1,11 +1,13 @@
 import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation";
 import Reveal from "./Reveal";
+import LanguageLogo from "./Logos";
 import { Sign, NeonText } from "./NeonStyles"
 
 type Project = {
     title: string;
     description: string;
+    languages: string[];
     technologies: string[];
     highlights: string[];
     githubUrl?: string;
@@ -137,11 +139,19 @@ const ProjectCard = styled.article<{ $featured?: boolean }>`
     border: 1px solid
     ${({ $featured }) =>
     $featured ? "rgba(94, 234, 212, 0.4)" : "rgba(148, 163, 184, 0.17)"};
-    border-radius: 1.4rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)), rgba(15, 23, 42, 0.48);
-    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 
+    border: 1px solid ${({ $featured }) =>
+            $featured ? "#20ff6980" : "#00dfff45"};
+
+    border-radius: 0.75rem;
+
+    background: linear-gradient(145deg, rgba(0, 223, 255, 0.025), rgba(8, 10, 15, 0.95));
+
+    box-shadow: ${({ $featured }) =>
+            $featured ? `0 0 12px #20ff6920, inset 0 0 12px #20ff6908`
+                    : `0 0 12px #00dfff15, inset 0 0 12px #00dfff08`};
+    
     ${({ $featured }) => $featured && `
     grid-column: span 2; min-height: 470px;`}
 
@@ -184,10 +194,17 @@ const CardTop = styled.div`
 `;
 
 const ProjectNumber = styled.span`
-    color: #64748b;
-    font-family: "Courier New", monospace;
-    font-size: 0.9rem;
-    font-weight: 700;
+    color: #fff4bd;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 4px #ffc52e, 0 0 10px #ffc52e;
+
+    &::before {
+        content: "#";
+        margin-right: 0.2rem;
+    }
 `;
 
 const FeaturedLabel = styled.span`
@@ -232,10 +249,30 @@ const ProjectTitle = styled.h2`
     z-index: 1;
     max-width: 700px;
     margin: 0;
+
+    font-family: "Chakra Petch", sans-serif;
     font-size: clamp(1.7rem, 4vw, 2.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-    color: #bbbbbb;
+    font-weight: 600;
+
+    line-height: 1.2;
+    letter-spacing: 0.025em;
+    color: #c9faff;
+
+    text-shadow: 0 0 4px #00dfff, 0 0 10px #00dfff80;
+
+    &::after {
+        display: block;
+
+        width: 100px;
+        height: 2px;
+        margin-top: 1rem;
+
+        background: #c9faff;
+        border-radius: 2px;
+
+        box-shadow: 0 0 5px #00dfff, 0 0 10px #00dfff;
+        content: "";
+    }
 `;
 
 const ProjectDescription = styled.p`
@@ -258,13 +295,18 @@ const TechnologyList = styled.div`
 `;
 
 const Technology = styled.span`
-    padding: 0.45rem 0.75rem;
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.06);
-    color: #cbd5e1;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #ffc52e80;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #fff4bd;
+    
+    font-family: "Chakra Petch", sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 4px #ffc52e80;
+    box-shadow: 0 0 5px #ffc52e20, inset 0 0 4px #ffc52e15;
 `;
 
 const Highlights = styled.ul`
@@ -380,49 +422,36 @@ const ProjectLink = styled.a<{ $color: LinkColor }>`
     }
 `;
 
-const Arrow = styled.span`
-    font-size: 1rem;
-    transition: transform 160ms ease;
-
-    ${ProjectLink}:hover & {
-        transform: translate(2px, -2px);
-    }
-`;
-
 const GitHubSection = styled.section`
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 2rem;
-    margin-top: 1.25rem;
+    margin-top: 2rem;
     padding: clamp(1.75rem, 5vw, 3rem);
-    border: 1px solid rgba(148, 163, 184, 0.17);
-    border-radius: 1.4rem;
-    background: rgba(15, 23, 42, 0.5);
+
+    border: 1px solid #20ff6980;
+    border-radius: 0.75rem;
+
+    background: rgba(8, 10, 15, 0.95);
+    box-shadow: 0 0 15px #20ff6915, inset 0 0 15px #20ff6908;
 
     @media (max-width: 700px) {
-        align-items: flex-start;
+        align-items: center;
         flex-direction: column;
+        text-align: center;
     }
 `;
 
-const GitHubText = styled.div`
-    max-width: 680px;
-`;
-
-const GitHubEyebrow = styled.p`
-    margin: 0 0 0.6rem;
-    color: #5eead4;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-`;
-
 const GitHubTitle = styled.h2`
-    margin: 0;
+    font-family: "Chakra Petch", sans-serif;
     font-size: clamp(1.6rem, 4vw, 2.5rem);
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    color: #d5ffe2;
+    margin: 0;
+
+    text-shadow: 0 0 4px #20ff69, 0 0 10px #20ff6980;
 `;
 
 const GitHubDescription = styled.p`
@@ -431,30 +460,19 @@ const GitHubDescription = styled.p`
     line-height: 1.7;
 `;
 
-const GitHubButton = styled.a`
-    display: inline-flex;
-    flex: 0 0 auto;
+const LanguageList = styled.div`
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    min-height: 3.2rem;
-    padding: 0.8rem 1.2rem;
-    border-radius: 0.8rem;
-    background: #5eead4;
-    color: #07111c;
-    font-size: 0.9rem;
-    font-weight: 800;
-    text-decoration: none;
-    transition: transform 160ms ease, background 160ms ease;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
 
-    &:hover {
-        transform: translateY(-2px);
-        background: #99f6e4;
-    }
-
-    &:focus-visible {
-        outline: 2px solid #f8fafc;
-        outline-offset: 4px;
+    @media (max-width: 500px) {
+        justify-content: center;
+        gap: 1rem;
     }
 `;
 
@@ -464,12 +482,17 @@ const projects: Project[] = [
         animation: "football",
         description:
             "A full-stack fantasy college football website that has custom leagues, multiplayer drafting, and statistics",
-        technologies: [
-            "React",
+        languages: [
             "Typescript",
             "SQL",
+            "Javascript",
+            "Python",
+        ],
+        technologies: [
             "REST API",
-            "Testing",
+            "Supabase",
+            "PostgreSQL",
+            "React Router",
         ],
         highlights: [
             "Implemented a fully functioning fantasy football drafting system",
@@ -488,13 +511,18 @@ const projects: Project[] = [
         animation: "rolls",
         description:
             "A full-stack collectible game where users earn images, track their progress, and trade collectibles with other players.",
-        technologies: [
-            "React",
+        languages: [
             "TypeScript",
+            "JavaScript",
+            "React",
+            "SQL",
+        ],
+        technologies: [
             "Node.js",
-            "Express",
+            "Google OAuth",
             "Database",
             "Email API",
+
         ],
         highlights: [
             "Created timed reward and user progression systems",
@@ -510,12 +538,17 @@ const projects: Project[] = [
         animation: "baseball",
         description:
             "A responsive full-stack website for a community baseball league, featuring player statistics, authentication, and season data.",
-        technologies: [
-            "React",
+        languages: [
+            "Typescript",
             "JavaScript",
+            "Python",
+            "React",
+        ],
+        technologies: [
             "Google OAuth",
             "CSV",
             "REST API",
+            "React Router",
         ],
         highlights: [
             "Displayed detailed player and team statistics",
@@ -531,8 +564,10 @@ const projects: Project[] = [
         animation: "data",
         description:
             "A data science project analyzing how Major League Baseball payroll spending relates to team performance, playoff appearances, and championship success across 26 seasons.",
-        technologies: [
+        languages: [
             "Python",
+        ],
+        technologies: [
             "Pandas",
             "NumPy",
             "Matplotlib",
@@ -593,11 +628,19 @@ function Projects() {
                                 {project.description}
                             </ProjectDescription>
 
-                            <TechnologyList>
-                                {project.technologies.map((technology) => (
-                                    <Technology key={technology}>{technology}</Technology>
-                                ))}
-                            </TechnologyList>
+                                <LanguageList>
+                                    {project.languages.map((language) => (
+                                        <LanguageLogo key={language} language={language}/>
+                                    ))}
+                                </LanguageList>
+
+                                <TechnologyList>
+                                    {project.technologies.map((technology) => (
+                                        <Technology key={technology}>
+                                            {technology}
+                                        </Technology>
+                                    ))}
+                                </TechnologyList>
 
                             <Highlights>
                                 {project.highlights.map((highlight) => (
@@ -636,19 +679,17 @@ function Projects() {
                 </ProjectGrid>
 
                 <GitHubSection>
-                    <GitHubText>
-                        <GitHubEyebrow>More on GitHub</GitHubEyebrow>
-                        <GitHubTitle>See what else I am building.</GitHubTitle>
+                    <div style={{maxWidth: "680px"}}>
+                        <GitHubTitle>See what else I am building!</GitHubTitle>
                         <GitHubDescription>
                             Explore additional experiments, coursework, and development
                             projects on my GitHub profile.
                         </GitHubDescription>
-                    </GitHubText>
+                    </div>
 
-                    <GitHubButton href="https://github.com/brendanmcoyne" target="_blank" rel="noreferrer">
+                    <ProjectLink $color="green" href="https://github.com/brendanmcoyne" target="_blank" rel="noreferrer">
                         Visit GitHub
-                        <Arrow aria-hidden="true">↗</Arrow>
-                    </GitHubButton>
+                    </ProjectLink>
                 </GitHubSection>
             </Content>
         </Page>

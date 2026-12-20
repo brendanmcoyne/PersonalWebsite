@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import {keyframes, styled} from "styled-components";
 import { createBrowserRouter, Link, Route, RouterProvider, Routes, useLocation } from "react-router-dom";
 
 import Nav from "./components/Nav";
@@ -20,6 +20,39 @@ const skills = [
     "C#",
     "SQL",
 ];
+
+type LinkColor = "gold" | "cyan" | "pink" | "green";
+
+const linkColors = {
+    gold: {
+        lit: "#fff4bd",
+        glow: "#ffc52e",
+        off: "#514321",
+        duration: 9,
+        delay: -3
+    },
+    cyan: {
+        lit: "#c9faff",
+        glow: "#00dfff",
+        off: "#24363b",
+        duration: 13,
+        delay: -5
+    },
+    pink: {
+        lit: "#fff0f8",
+        glow: "#ff279c",
+        off: "#503044",
+        duration: 17,
+        delay: -8
+    },
+    green: {
+        lit: "#d5ffe2",
+        glow: "#20ff69",
+        off: "#243c2b",
+        duration: 19,
+        delay: -6
+    },
+};
 
 const Background = styled.div`
     position: relative;
@@ -69,28 +102,6 @@ const HeroContent = styled.div`
     text-align: center;
 `;
 
-const Availability = styled.div`
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 1.75rem;
-    padding: 0.55rem 0.85rem;
-    border: 1px solid rgba(94, 234, 212, 0.22);
-    border-radius: 999px;
-    background: rgba(94, 234, 212, 0.06);
-    color: #99f6e4;
-    font-size: 0.8rem;
-    font-weight: 700;
-`;
-
-const StatusDot = styled.span`
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: #5eead4;
-    box-shadow: 0 0 12px rgba(94, 234, 212, 0.8);
-`;
-
 const MutedTitle = styled.h2`
     max-width: 850px;
     margin: 0;
@@ -132,21 +143,6 @@ const PrimaryButton = styled(Link)`
     font-size: 0.9rem;
     font-weight: 800;
     text-decoration: none;
-    transition:
-    transform 160ms ease,
-    background 160ms ease,
-    box-shadow 160ms ease;
-
-    &:hover {
-        transform: translateY(-2px);
-        background: #99f6e4;
-        box-shadow: 0 12px 35px rgba(94, 234, 212, 0.18);
-    }
-
-    &:focus-visible {
-        outline: 2px solid #f8fafc;
-        outline-offset: 4px;
-    }
 `;
 
 const SecondaryButton = styled(Link)`
@@ -162,13 +158,6 @@ const SecondaryButton = styled(Link)`
     font-size: 0.9rem;
     font-weight: 800;
     text-decoration: none;
-    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-
-     &:hover {
-        transform: translateY(-2px);
-        border-color: rgba(94, 234, 212, 0.5);
-        background: rgba(30, 41, 59, 0.65);
-    }
 `;
 
 const HeroDetails = styled.div`
@@ -195,14 +184,6 @@ const HeroDetails = styled.div`
     }
 `;
 
-const Arrow = styled.span`
-    transition: transform 160ms ease;
-
-    a:hover & {
-        transform: translate(2px, -2px);
-    }
-`;
-
 const QuickLinks = styled.div`
     display: flex;
     flex-wrap: wrap;
@@ -210,13 +191,20 @@ const QuickLinks = styled.div`
     margin-top: 2rem;
 `;
 
-const ExternalLink = styled.a`
-    color: #94a3b8;
-    font-size: 0.9rem;
-    font-weight: 700;
+const ExternalLink = styled.a<{ $color: LinkColor }>`
     text-decoration: none;
     transition: color 160ms ease;
 
+    border: 2px solid ${({ $color }) => linkColors[$color].lit};
+    border-radius: 0.5rem;
+
+    background: transparent;
+    color: ${({ $color }) => linkColors[$color].lit};
+
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    
     &:hover {
         color: #5eead4;
     }
@@ -477,10 +465,6 @@ function Home() {
                     <NeonSign />
 
                     <HeroDetails>
-                        <Availability>
-                            <StatusDot />
-                            Open to software development opportunities
-                        </Availability>
 
                         <MutedTitle>
                             I build software that turns ideas into useful experiences.
@@ -496,7 +480,6 @@ function Home() {
                         <HeroButtons>
                             <PrimaryButton to="/projects">
                                 View My Projects
-                                <Arrow aria-hidden="true">↗</Arrow>
                             </PrimaryButton>
 
                             <SecondaryButton to="/contact">
@@ -505,24 +488,23 @@ function Home() {
                         </HeroButtons>
 
                         <QuickLinks>
-                            <ExternalLink
+                            <ExternalLink $color="gold"
                                 href="https://github.com/brendanmcoyne"
-                                target="_blank"
-                                rel="noreferrer"
+                                target="_blank" rel="noreferrer"
                             >
-                                GitHub ↗
+                                GitHub
                             </ExternalLink>
 
-                            <ExternalLink
+                            <ExternalLink $color="pink"
                                 href="https://www.linkedin.com/in/brendanmcoyne/"
-                                target="_blank"
-                                rel="noreferrer"
+                                target="_blank" rel="noreferrer"
                             >
-                                LinkedIn ↗
+                                LinkedIn
                             </ExternalLink>
 
-                            <ExternalLink href="mailto:brendanmcoyne04@gmail.com">
-                                Email ↗
+                            <ExternalLink $color="green"
+                                href="mailto:brendanmcoyne04@gmail.com">
+                                Email
                             </ExternalLink>
                         </QuickLinks>
                     </HeroDetails>
@@ -569,7 +551,6 @@ function Home() {
 
                     <ViewAllLink to="/projects">
                         View all projects
-                        <Arrow aria-hidden="true">↗</Arrow>
                     </ViewAllLink>
                 </SectionHeader>
 
@@ -681,7 +662,6 @@ function Home() {
 
                 <PrimaryButton to="/contact">
                     Send Me a Message
-                    <Arrow aria-hidden="true">↗</Arrow>
                 </PrimaryButton>
             </ContactBanner>
         </HomePage>
