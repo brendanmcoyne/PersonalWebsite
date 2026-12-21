@@ -51,42 +51,36 @@ const illuminate = ($color: TubeColor) => keyframes`
 
     25%, 100% {
         stroke: ${colors[$color].off};
-
         filter: none;
     }
 `;
 
 const Container = styled.div`
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 100%;
-    height: 130px;
-
+    height: 150px;
     margin-top: 2rem;
-    padding: 0.75rem 0;
+    padding: 1rem 0;
 
-    box-sizing: border-box;
-
-    border-top: 1px solid rgba(0, 223, 255, 0.15);
+    @media (max-width: 500px) {
+        height: 150px;
+    }
 `;
 
 const NeonSVG = styled.svg`
     width: 100%;
     height: 100%;
     max-width: 420px;
-
     overflow: visible;
 `;
 
 const Tube = styled.g<{ $color: TubeColor }>`
-    fill: none;
-
     stroke: ${({ $color }) => colors[$color].lit};
-
+    fill: none;
+    
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -200,10 +194,7 @@ function FootballSign() {
 
 const DiceDot = styled.circle<{ $lit: boolean }>`
     fill: none;
-
-    stroke: ${({ $lit }) =>
-            $lit ? "#fff0f8" : "#503044"};
-
+    stroke: ${({ $lit }) => $lit ? "#fff0f8" : "#503044"};
     stroke-width: 2.5;
 
     filter: ${({ $lit }) =>
@@ -302,24 +293,15 @@ function BaseballShape({x, y, lit}: { x: number; y: number; lit: boolean }) {
 
             {lit && (
                 <>
-                    <g fill="none" stroke="#332b13" strokeWidth="9">
-                        {shape}
-                    </g>
+                    <g fill="none" stroke="#332b13" strokeWidth="9">{shape}</g>
 
-                    <g fill="none" stroke="#59451a" strokeWidth="6">
-                        {shape}
-                    </g>
+                    <g fill="none" stroke="#59451a" strokeWidth="6">{shape}</g>
 
-                    <g fill="none" stroke="#a88124" strokeWidth="4">
-                        {shape}
-                    </g>
+                    <g fill="none" stroke="#a88124" strokeWidth="4">{shape}</g>
                 </>
             )}
 
-            <BaseballTube $lit={lit}>
-                {shape}
-            </BaseballTube>
-
+            <BaseballTube $lit={lit}>{shape}</BaseballTube>
         </g>
     );
 }
@@ -340,7 +322,7 @@ function BaseballSign() {
         }
 
         const interval = setInterval(() => {
-            setFrame(previous => (previous + 1) % 4);
+            setFrame(previous => (previous + 1) % 4)
         }, 600);
 
         return () => clearInterval(interval);
@@ -474,12 +456,7 @@ function PaperSign() {
             </Tube>
 
             {[42, 55, 68, 81].map((y, index) => (
-                <AnimatedTube
-                    key={index}
-                    $color="gold"
-                    $frame={index}
-                    $duration={2.4}
-                >
+                <AnimatedTube key={index} $color="gold" $frame={index} $duration={2.4}>
                     <path d={`M 125 ${y} H ${index === 3 ? 160 : 174}`}
                     />
                 </AnimatedTube>
@@ -553,12 +530,7 @@ function MaskingSign() {
 
             {/* People */}
             {[147, 204].map((x, index) => (
-                <AnimatedTube
-                    key={index}
-                    $color="pink"
-                    $frame={index}
-                    $duration={3.2}
-                >
+                <AnimatedTube key={index} $color="pink" $frame={index} $duration={3.2}>
                     {/* Head */}
                     <circle cx={x} cy="32" r="7" />
 

@@ -1,10 +1,10 @@
 import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation";
-import Reveal from "./Reveal";
 import LanguageLogo from "./Logos";
 import { Sign, NeonText } from "./NeonStyles"
 
 type Project = {
+    color: LinkColor;
     title: string;
     description: string;
     languages: string[];
@@ -77,19 +77,24 @@ const Page = styled.main`
     position: relative;
     min-height: 100vh;
     overflow: hidden;
+    isolation: isolate;
     color: #f8fafc;
-`;
+    background-color: #080a0f;
+    background-size: 80px 40px;
+    background-image:
+            linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 
-const BackgroundGlow = styled.div`
-    position: absolute;
-    top: 12rem;
-    right: -12rem;
-    width: 30rem;
-    height: 30rem;
-    border-radius: 50%;
-    background: rgba(94, 234, 212, 0.08);
-    filter: blur(100px);
-    pointer-events: none;
+    &::before {
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(ellipse at top, transparent, rgba(0, 0, 0, 0.65));
+
+        content: "";
+        pointer-events: none;
+        z-index: -1;
+    }
 `;
 
 const Content = styled.div`
@@ -121,7 +126,14 @@ const Introduction = styled.p`
 const ProjectGrid = styled.section`
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
     gap: 1.25rem;
+
+    & > * {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
 
     @media (max-width: 850px) {
         grid-template-columns: 1fr;
@@ -132,7 +144,7 @@ const ProjectCard = styled.article<{ $featured?: boolean }>`
     position: relative;
     isolation: isolate;
     display: flex;
-    min-height: ${({ $featured }) => ($featured ? "540px" : "500px")};
+    min-height: 500px;
     flex-direction: column;
     padding: clamp(1.5rem, 4vw, 2.25rem);
     overflow: hidden;
@@ -140,40 +152,26 @@ const ProjectCard = styled.article<{ $featured?: boolean }>`
     ${({ $featured }) =>
     $featured ? "rgba(94, 234, 212, 0.4)" : "rgba(148, 163, 184, 0.17)"};
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-
-    border: 1px solid ${({ $featured }) =>
-            $featured ? "#20ff6980" : "#00dfff45"};
-
     border-radius: 0.75rem;
 
-    background: linear-gradient(145deg, rgba(0, 223, 255, 0.025), rgba(8, 10, 15, 0.95));
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 2px solid ${({ $featured }) =>
+            $featured ? "#d5ffe2" : "#c9faff"};
+
+    background: #080a0f;
 
     box-shadow: ${({ $featured }) =>
-            $featured ? `0 0 12px #20ff6920, inset 0 0 12px #20ff6908`
-                    : `0 0 12px #00dfff15, inset 0 0 12px #00dfff08`};
-    
-    ${({ $featured }) => $featured && `
-    grid-column: span 2; min-height: 470px;`}
-
-    &::after {
-        position: absolute;
-        top: -6rem;
-        right: -7rem;
-        width: 16rem;
-        height: 16rem;
-        border-radius: 50%;
-        background: rgba(94, 234, 212, 0.07);
-        content: "";
-        filter: blur(20px);
-        pointer-events: none;
-    }
+            $featured
+                    ? `inset 0 0 5px #20ff69, inset 0 0 15px #20ff6980, inset 0 0 30px #20ff6930`
+                    : `inset 0 0 5px #00dfff, inset 0 0 15px #00dfff80, inset 0 0 30px #00dfff30`};
 
     @media (max-width: 850px) {
         min-height: auto;
 
-        ${({ $featured }) =>
-        $featured && `grid-column: auto;`
-        }
+        ${({ $featured }) => $featured && `grid-column: auto;`};
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -196,7 +194,7 @@ const CardTop = styled.div`
 const ProjectNumber = styled.span`
     color: #fff4bd;
     font-family: "Chakra Petch", sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-shadow: 0 0 4px #ffc52e, 0 0 10px #ffc52e;
@@ -209,12 +207,9 @@ const ProjectNumber = styled.span`
 
 const FeaturedLabel = styled.span`
     padding: 0.45rem 0.8rem;
-
     border: 1px solid #d5ffe2;
     border-radius: 0.35rem;
-
     background: transparent;
-
     color: #d5ffe2;
 
     font-family: "Chakra Petch", sans-serif;
@@ -224,19 +219,10 @@ const FeaturedLabel = styled.span`
     letter-spacing: 0.08em;
     text-transform: uppercase;
 
-    text-shadow:
-            0 0 4px #20ff69,
-            0 0 10px #20ff69;
+    text-shadow: 0 0 4px #20ff69, 0 0 10px #20ff69;
+    box-shadow: 0 0 5px #20ff69, 0 0 14px #20ff69, inset 0 0 5px #20ff69;
 
-    box-shadow:
-            0 0 5px #20ff69,
-            0 0 14px #20ff69,
-            inset 0 0 5px #20ff69;
-
-    animation:
-            ${Flicker("green")}
-            13s steps(1, end) infinite;
-
+    animation: ${Flicker("green")} 13s steps(1, end) infinite;
     animation-delay: -3s;
 
     @media (prefers-reduced-motion: reduce) {
@@ -262,14 +248,11 @@ const ProjectTitle = styled.h2`
 
     &::after {
         display: block;
-
         width: 100px;
         height: 2px;
         margin-top: 1rem;
-
         background: #c9faff;
         border-radius: 2px;
-
         box-shadow: 0 0 5px #00dfff, 0 0 10px #00dfff;
         content: "";
     }
@@ -326,7 +309,7 @@ const Highlight = styled.li`
     color: #cbd5e1;
     font-size: 0.92rem;
     line-height: 1.55;
-
+    
     &::before {
         flex: 0 0 auto;
         margin-top: 0.55rem;
@@ -347,16 +330,13 @@ const CardFooter = styled.div`
     align-items: center;
     justify-content: center;
     gap: 1.5rem;
-    margin-top: auto;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
 `;
 
 const ProjectLink = styled.a<{ $color: LinkColor }>`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 180px;
     min-height: 54px;
     padding: 0.8rem 1.2rem;
@@ -426,16 +406,14 @@ const GitHubSection = styled.section`
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 2rem;
     margin-top: 2rem;
     padding: clamp(1.75rem, 5vw, 3rem);
-
-    border: 1px solid #20ff6980;
     border-radius: 0.75rem;
 
-    background: rgba(8, 10, 15, 0.95);
-    box-shadow: 0 0 15px #20ff6915, inset 0 0 15px #20ff6908;
+    border: 2px solid #d5ffe2;
+    background: #080a0f;
+    box-shadow: inset 0 0 5px #20ff69, inset 0 0 15px #20ff6980, inset 0 0 30px #20ff6930;
 
     @media (max-width: 700px) {
         align-items: center;
@@ -460,6 +438,15 @@ const GitHubDescription = styled.p`
     line-height: 1.7;
 `;
 
+const CardBottom = styled.div`
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    margin-top: auto;
+    flex-shrink: 0;
+`;
+
 const LanguageList = styled.div`
     position: relative;
     z-index: 1;
@@ -480,6 +467,7 @@ const projects: Project[] = [
     {
         title: "College Fantasy Football Website",
         animation: "football",
+        color: "green",
         description:
             "A full-stack fantasy college football website that has custom leagues, multiplayer drafting, and statistics",
         languages: [
@@ -497,9 +485,9 @@ const projects: Project[] = [
         highlights: [
             "Implemented a fully functioning fantasy football drafting system",
             "Implemented draft turn management and unit selections",
-            "Built league management and free agency systems",
-            "Developed a FastAPI backend for football statistics",
-            "Scrap statistics live off of ESPN for real-time use",
+            "Integrated external sports data into a full-stack application",
+            "Developed dynamic interfaces for managing fantasy football rosters",
+            "Connected frontend interfaces to backend services through REST APIs",
             "Integrated Supabase authentication and SQL data storage",
         ],
         githubUrl: "https://github.com/brendanmcoyne/FantasyCollegeFootball",
@@ -509,6 +497,7 @@ const projects: Project[] = [
     {
         title: "Rolls Game Website",
         animation: "rolls",
+        color: "pink",
         description:
             "A full-stack collectible game where users earn images, track their progress, and trade collectibles with other players.",
         languages: [
@@ -526,9 +515,11 @@ const projects: Project[] = [
         ],
         highlights: [
             "Created timed reward and user progression systems",
-            "Built reusable React components for a responsive interface",
-            "Added persistent user and collection data",
-            "Implemented automatic trade notification emails",
+            "Developed backend endpoints using Node.js and Express",
+            "Designed relational database structures for user inventories",
+            "Implemented server-side logic for multiplayer trading",
+            "Built interactive interfaces for browsing and managing collectibles",
+            "Integrated frontend game mechanics with persistent backend data",
         ],
         githubUrl: "https://github.com/brendanmcoyne/Rolls",
         liveUrl: "#",
@@ -536,6 +527,7 @@ const projects: Project[] = [
     {
         title: "Professional Baseball League Website",
         animation: "baseball",
+        color: "cyan",
         description:
             "A responsive full-stack website for a community baseball league, featuring player statistics, authentication, and season data.",
         languages: [
@@ -552,9 +544,12 @@ const projects: Project[] = [
         ],
         highlights: [
             "Displayed detailed player and team statistics",
-            "Designed a CSV-based data processing pipeline",
+            "Transformed CSV data into structured application data",
             "Added Google OAuth login and persistent sessions",
+            "Developed an interactive player comparison system",
             "Optimized the interface for desktop and mobile devices",
+            "Implemented dynamic navigation using React Router",
+            "Designed interactive data-driven interfaces for league participants",
         ],
         githubUrl: "https://github.com/brendanmcoyne/PMBL",
         liveUrl: "https://pmbl.vercel.app/",
@@ -562,6 +557,7 @@ const projects: Project[] = [
     {
         title: "Baseball Data Analysis Project",
         animation: "data",
+        color: "gold",
         description:
             "A data science project analyzing how Major League Baseball payroll spending relates to team performance, playoff appearances, and championship success across 26 seasons.",
         languages: [
@@ -580,6 +576,7 @@ const projects: Project[] = [
             "Used decision-tree classification and K-means clustering to examine playoff outcomes and spending tiers",
             "Created scatterplots, regression models, box plots, and cluster visualizations",
             "Added automated testing, Makefile commands, and a GitHub Actions workflow for reproducibility",
+            "Documented research methodology and analytical limitations",
         ],
         githubUrl: "https://github.com/brendanmcoyne/Baseball-Data-Analysis-Project",
         liveUrl: "#",
@@ -589,7 +586,6 @@ const projects: Project[] = [
 function Projects() {
     return (
         <Page>
-            <BackgroundGlow />
 
             <Content>
                 <Header>
@@ -606,11 +602,7 @@ function Projects() {
 
                 <ProjectGrid>
                     {projects.map((project, index) => (
-                        <Reveal
-                            key={project.title}
-                            direction={index % 2 === 0 ? "right" : "left"}
-                            delay={(index % 2) * 100}
-                        >
+                        <div>
                             <ProjectCard $featured={project.featured}>
                             <CardTop>
                                 <ProjectNumber>
@@ -648,33 +640,35 @@ function Projects() {
                                 ))}
                             </Highlights>
 
-                            <PixelAnimation type={project.animation} />
+                                <CardBottom>
+                                    <PixelAnimation type={project.animation} />
 
-                                <CardFooter>
-                                    {project.githubUrl && (
-                                        <ProjectLink
-                                            $color="gold"
-                                            href={project.githubUrl}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                        >
-                                            View Code
-                                        </ProjectLink>
-                                    )}
+                                    <CardFooter>
+                                        {project.githubUrl && (
+                                            <ProjectLink
+                                                $color="gold"
+                                                href={project.githubUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                View Code
+                                            </ProjectLink>
+                                        )}
 
-                                    {project.liveUrl !== "#" && (
-                                        <ProjectLink
-                                            $color="pink"
-                                            href={project.liveUrl}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                        >
-                                            Live Site
-                                        </ProjectLink>
-                                    )}
-                                </CardFooter>
+                                        {project.liveUrl !== "#" && (
+                                            <ProjectLink
+                                                $color="pink"
+                                                href={project.liveUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                Live Site
+                                            </ProjectLink>
+                                        )}
+                                    </CardFooter>
+                                </CardBottom>
                             </ProjectCard>
-                        </Reveal>
+                        </div>
                     ))}
                 </ProjectGrid>
 

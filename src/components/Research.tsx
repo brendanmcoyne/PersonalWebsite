@@ -1,6 +1,6 @@
 import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation";
-import { Sign, NeonText } from "./NeonStyles"
+import { Sign, NeonText } from "./NeonStyles";
 
 type ResearchPaper = {
     animations: ("network" | "verification" | "masking" | "trajectory")[];
@@ -79,25 +79,42 @@ const Page = styled.main`
     position: relative;
     min-height: 100vh;
     overflow: hidden;
+    isolation: isolate;
     color: #f8fafc;
-`;
 
-const BackgroundGlow = styled.div`
-    position: absolute;
-    top: 12rem;
-    right: -12rem;
-    width: 30rem;
-    height: 30rem;
-    border-radius: 50%;
-    background: rgba(94, 234, 212, 0.08);
-    filter: blur(100px);
-    pointer-events: none;
+    background-color: #080a0f;
+    background-size: 80px 40px;
+    background-image:
+            linear-gradient(
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+            ),
+            linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+            );
+
+    &::before {
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(
+                ellipse at top,
+                transparent,
+                rgba(0, 0, 0, 0.65)
+        );
+
+        content: "";
+        pointer-events: none;
+        z-index: -1;
+    }
 `;
 
 const Content = styled.div`
     position: relative;
     z-index: 1;
-    width: min(1120px, calc(100% - 2rem));
+    width: min(1180px, calc(100% - 2rem));
     margin: 0 auto;
     padding: 8rem 0 6rem;
 
@@ -113,16 +130,17 @@ const ResearchList = styled.section`
 
 const ResearchCard = styled.article`
     position: relative;
-    padding: clamp(1.5rem, 4vw, 2.75rem);
-
-    border: 1px solid rgba(148, 163, 184, 0.17);
-    border-radius: 1.5rem;
-
-    background:
-            linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)), rgba(15, 23, 42, 0.52);
-
-    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
-    
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    overflow: hidden;
+    border: 2px solid #c9faff;
+    border-radius: 0.75rem;
+    background: #080a0f;
+    box-shadow: inset 0 0 5px #00dfff, inset 0 0 15px #00dfff80, inset 0 0 30px #00dfff30;
 `;
 
 const ResearchMeta = styled.div`
@@ -143,18 +161,6 @@ const TopicList = styled.div`
     margin-top: 1.5rem;
 `;
 
-const Topic = styled.span`
-    padding: 0.45rem 0.75rem;
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 999px;
-
-    background: rgba(148, 163, 184, 0.06);
-
-    color: #cbd5e1;
-    font-size: 0.78rem;
-    font-weight: 600;
-`;
-
 const Header = styled.header`
     max-width: 850px;
     margin: 0 auto 4rem;
@@ -170,16 +176,35 @@ const Introduction = styled.p`
 `;
 
 const ResearchBody = styled.div`
-    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
 `;
 
 const ResearchTitle = styled.h2`
+    position: relative;
+    z-index: 1;
     margin: 0;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.025em;
+    color: #c9faff;
+    text-shadow: 0 0 4px #00dfff, 0 0 10px #00dfff80;
 
-    color: #f8fafc;
-    font-size: clamp(1.7rem, 3vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
+    &::after {
+        display: block;
+        width: 100px;
+        height: 2px;
+        margin-top: 1rem;
+        background: #c9faff;
+        border-radius: 2px;
+        box-shadow: 0 0 5px #00dfff, 0 0 10px #00dfff;
+        content: "";
+    }
 `;
 
 const Description = styled.p`
@@ -193,13 +218,13 @@ const Description = styled.p`
 
 const SectionHeading = styled.h3`
     margin: 2rem 0 0.8rem;
-
-    color: #f8fafc;
-    font-size: 0.78rem;
-    font-weight: 800;
-
-    letter-spacing: 0.12em;
+    color: #fff4bd;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    text-shadow: 0 0 4px #ffc52e, 0 0 10px #ffc52e50;
 `;
 
 const Collaborators = styled.p`
@@ -221,8 +246,6 @@ const Links = styled.div`
 
     margin: 2rem auto 0;
     padding-top: 1.5rem;
-
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
 
     @media (max-width: 700px) {
         grid-template-columns: 1fr;
@@ -336,28 +359,80 @@ const Contribution = styled.li`
     }
 `;
 
+const Topics = styled.span`
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #ffc52e80;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #fff4bd;
+    
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 4px #ffc52e80;
+    box-shadow: 0 0 5px #ffc52e20, inset 0 0 4px #ffc52e15;
+`;
+
 const AnimationRow = styled.div`
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     justify-content: center;
     align-items: center;
+
+    width: 100%;
     gap: 2rem;
 
     margin-top: 2rem;
     padding-top: 1rem;
 
-    border-top: 1px solid rgba(0, 223, 255, 0.15);
-
     & > div {
-        border-top: none;
+        width: 100%;
+        min-width: 0;
         margin-top: 0;
     }
-    
+
     @media (max-width: 600px) {
         grid-template-columns: 1fr;
         gap: 0.5rem;
     }
+`;
+
+const PaperNumber = styled.span`
+    color: #fff4bd;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 4px #ffc52e, 0 0 10px #ffc52e;
+
+    &::before {
+        content: "#";
+        margin-right: 0.2rem;
+    }
+`;
+
+const CardTop = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    @media (max-width: 700px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+`;
+
+const CardBottom = styled.div`
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    margin-top: auto;
+    flex-shrink: 0;
 `;
 
 const paper: ResearchPaper[] = [
@@ -486,8 +561,6 @@ const paper: ResearchPaper[] = [
 export default function Research() {
     return (
         <Page>
-            <BackgroundGlow />
-
             <Content>
                 <Header>
                     <Sign>
@@ -504,78 +577,131 @@ export default function Research() {
                 </Header>
 
                 <ResearchList>
-                    {paper.map((researchPaper) => (
-                        <ResearchCard key={researchPaper.title}>
-                            <ResearchMeta>
-                                <span>{researchPaper.context}</span>
-                                <span aria-hidden="true">•</span>
-                                <span>{researchPaper.year}</span>
-                            </ResearchMeta>
+                    {paper.map((researchPaper, index) => (
+                        <div>
+                            <ResearchCard>
+                                <CardTop>
+                                    <PaperNumber>
+                                        {String(index + 1).padStart(2, "0")}
+                                    </PaperNumber>
 
-                            <ResearchBody>
-                                <ResearchTitle>{researchPaper.title}</ResearchTitle>
-                                <Description>{researchPaper.description}</Description>
+                                    <ResearchMeta>
+                                        <span>
+                                            {researchPaper.context}
+                                        </span>
 
-                                {researchPaper.authors && (
-                                    <>
-                                        <SectionHeading>Collaborators</SectionHeading>
-                                        <Collaborators>{researchPaper.authors.join(", ")}</Collaborators>
-                                    </>
-                                )}
+                                        <span aria-hidden="true">•</span>
 
-                                <SectionHeading>My Contribution</SectionHeading>
+                                        <span>
+                                            {researchPaper.year}
+                                        </span>
+                                    </ResearchMeta>
+                                </CardTop>
 
-                                <ContributionList>
-                                    {researchPaper.contributions.map(
-                                        (contribution) => (
-                                            <Contribution key={contribution}>
-                                                {contribution}
-                                            </Contribution>
-                                        )
+                                <ResearchBody>
+                                    <ResearchTitle>
+                                        {researchPaper.title}
+                                    </ResearchTitle>
+
+                                    <Description>
+                                        {researchPaper.description}
+                                    </Description>
+
+                                    <TopicList>
+                                        {researchPaper.topics.map((topic) => (
+                                            <Topics key={topic}>
+                                                {topic}
+                                            </Topics>
+                                        ))}
+                                    </TopicList>
+
+                                    {researchPaper.authors && (
+                                        <>
+                                            <SectionHeading>
+                                                Collaborators
+                                            </SectionHeading>
+
+                                            <Collaborators>
+                                                {researchPaper.authors.join(", ")}
+                                            </Collaborators>
+                                        </>
                                     )}
-                                </ContributionList>
 
-                                {researchPaper.findings && (
-                                    <>
-                                        <SectionHeading>Key Findings</SectionHeading>
+                                    <SectionHeading>
+                                        My Contribution
+                                    </SectionHeading>
 
-                                        <ContributionList>
-                                            {researchPaper.findings.map(
-                                                (finding) => (
-                                                    <Contribution key={finding}>{finding}</Contribution>
+                                    <ContributionList>
+                                        {researchPaper.contributions.map(
+                                            (contribution) => (
+                                                <Contribution key={contribution}>
+                                                    {contribution}
+                                                </Contribution>
+                                            )
+                                        )}
+                                    </ContributionList>
+
+                                    {researchPaper.findings.length > 0 && (
+                                        <>
+                                            <SectionHeading>
+                                                Key Findings
+                                            </SectionHeading>
+
+                                            <ContributionList>
+                                                {researchPaper.findings.map(
+                                                    (finding) => (
+                                                        <Contribution key={finding}>
+                                                            {finding}
+                                                        </Contribution>
+                                                    )
+                                                )}
+                                            </ContributionList>
+                                        </>
+                                    )}
+
+                                    <CardBottom>
+                                        <AnimationRow>
+                                            {researchPaper.animations.map(
+                                                (animation) => (
+                                                    <PixelAnimation
+                                                        key={animation}
+                                                        type={animation}
+                                                    />
                                                 )
                                             )}
-                                        </ContributionList>
-                                    </>
-                                )}
+                                        </AnimationRow>
 
-                                <TopicList>
-                                    {researchPaper.topics.map((topic) => (
-                                        <Topic key={topic}>{topic}</Topic>
-                                    ))}
-                                </TopicList>
+                                        <Links>
+                                            <ResearchLink
+                                                $color="cyan"
+                                                href={researchPaper.paperUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                Read Paper
+                                            </ResearchLink>
 
-                                <AnimationRow>
-                                    {researchPaper.animations.map((animation) => (
-                                        <PixelAnimation key={animation} type={animation}/>
-                                    ))}
-                                </AnimationRow>
+                                            <ResearchLink
+                                                $color="pink"
+                                                href={researchPaper.presentationUrl}
+                                                download
+                                            >
+                                                Download Presentation
+                                            </ResearchLink>
 
-                                <Links>
-                                    <ResearchLink $color="cyan" href={researchPaper.paperUrl} target="_blank" rel="noreferrer">
-                                        Read Paper
-                                    </ResearchLink>
-
-                                    <ResearchLink $color="pink" href={researchPaper.presentationUrl} download>
-                                        Download Presentation
-                                    </ResearchLink>
-
-                                    <ResearchLink $color="gold" href={researchPaper.codeUrl} target="_blank" rel="noreferrer">
-                                        View Code
-                                    </ResearchLink>
-                                </Links>
-                            </ResearchBody>
-                        </ResearchCard>
+                                            <ResearchLink
+                                                $color="gold"
+                                                href={researchPaper.codeUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                View Code
+                                            </ResearchLink>
+                                        </Links>
+                                    </CardBottom>
+                                </ResearchBody>
+                            </ResearchCard>
+                        </div>
                     ))}
                 </ResearchList>
             </Content>
