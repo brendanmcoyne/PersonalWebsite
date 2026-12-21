@@ -1,0 +1,10 @@
+body {
+    margin: 0;
+    background-color: #080a0f;
+    color: #f8fafc;
+    font-family: "Chakra Petch", sans-serif;
+}
+
+#blazor-error-ui {
+    display: none;
+}

@@ -79,35 +79,19 @@ const Page = styled.main`
     position: relative;
     min-height: 100vh;
     overflow: hidden;
-    isolation: isolate;
     color: #f8fafc;
 
     background-color: #080a0f;
     background-size: 80px 40px;
     background-image:
-            linear-gradient(
-                    rgba(255, 255, 255, 0.025) 1px,
-                    transparent 1px
-            ),
-            linear-gradient(
-                    90deg,
-                    rgba(255, 255, 255, 0.025) 1px,
-                    transparent 1px
-            );
+            linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 
     &::before {
         position: absolute;
         inset: 0;
 
-        background: radial-gradient(
-                ellipse at top,
-                transparent,
-                rgba(0, 0, 0, 0.65)
-        );
-
-        content: "";
-        pointer-events: none;
-        z-index: -1;
+        background: radial-gradient(ellipse at top, transparent, rgba(0, 0, 0, 0.65));
     }
 `;
 
@@ -257,28 +241,25 @@ const ResearchLink = styled.a<{ $color: LinkColor }>`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 0.8rem 1.2rem;
-
-    border: 2px solid ${({ $color }) => linkColors[$color].lit};
-    border-radius: 0.5rem;
-
-    background: transparent;
-
-    color: ${({ $color }) => linkColors[$color].lit};
 
     font-family: "Chakra Petch", sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-
+    
     letter-spacing: 0.06em;
     text-transform: uppercase;
     text-decoration: none;
-
+    
     width: 100%;
     min-height: 54px;
     box-sizing: border-box;
     text-align: center;
+
+    border: 2px solid ${({ $color }) => linkColors[$color].lit};
+    border-radius: 0.5rem;
+
+    color: ${({ $color }) => linkColors[$color].lit};
     
     text-shadow:
         0 0 4px ${({ $color }) => linkColors[$color].glow},
@@ -300,12 +281,8 @@ const ResearchLink = styled.a<{ $color: LinkColor }>`
 
     &:hover,
     &:focus-visible {
-        animation: none;
-
         color: ${({ $color }) => linkColors[$color].lit};
-
         border-color: ${({ $color }) => linkColors[$color].lit};
-
         background: ${({ $color }) => linkColors[$color].glow}15;
 
         box-shadow:
@@ -340,7 +317,6 @@ const Contribution = styled.li`
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-
     color: #cbd5e1;
     font-size: 0.95rem;
     line-height: 1.55;
@@ -429,7 +405,6 @@ const CardTop = styled.div`
 const CardBottom = styled.div`
     display: flex;
     flex-direction: column;
-
     width: 100%;
     margin-top: auto;
     flex-shrink: 0;
@@ -586,26 +561,15 @@ export default function Research() {
                                     </PaperNumber>
 
                                     <ResearchMeta>
-                                        <span>
-                                            {researchPaper.context}
-                                        </span>
-
+                                        <span>{researchPaper.context}</span>
                                         <span aria-hidden="true">•</span>
-
-                                        <span>
-                                            {researchPaper.year}
-                                        </span>
+                                        <span>{researchPaper.year}</span>
                                     </ResearchMeta>
                                 </CardTop>
 
                                 <ResearchBody>
-                                    <ResearchTitle>
-                                        {researchPaper.title}
-                                    </ResearchTitle>
-
-                                    <Description>
-                                        {researchPaper.description}
-                                    </Description>
+                                    <ResearchTitle>{researchPaper.title}</ResearchTitle>
+                                    <Description>{researchPaper.description}</Description>
 
                                     <TopicList>
                                         {researchPaper.topics.map((topic) => (
@@ -617,35 +581,24 @@ export default function Research() {
 
                                     {researchPaper.authors && (
                                         <>
-                                            <SectionHeading>
-                                                Collaborators
-                                            </SectionHeading>
-
-                                            <Collaborators>
-                                                {researchPaper.authors.join(", ")}
-                                            </Collaborators>
+                                            <SectionHeading>Collaborators:</SectionHeading>
+                                            <Collaborators>{researchPaper.authors.join(", ")}</Collaborators>
                                         </>
                                     )}
 
-                                    <SectionHeading>
-                                        My Contribution
-                                    </SectionHeading>
+                                    <SectionHeading>My Contribution</SectionHeading>
 
                                     <ContributionList>
                                         {researchPaper.contributions.map(
                                             (contribution) => (
-                                                <Contribution key={contribution}>
-                                                    {contribution}
-                                                </Contribution>
+                                                <Contribution key={contribution}>{contribution}</Contribution>
                                             )
                                         )}
                                     </ContributionList>
 
                                     {researchPaper.findings.length > 0 && (
                                         <>
-                                            <SectionHeading>
-                                                Key Findings
-                                            </SectionHeading>
+                                            <SectionHeading>Key Findings</SectionHeading>
 
                                             <ContributionList>
                                                 {researchPaper.findings.map(
@@ -663,10 +616,7 @@ export default function Research() {
                                         <AnimationRow>
                                             {researchPaper.animations.map(
                                                 (animation) => (
-                                                    <PixelAnimation
-                                                        key={animation}
-                                                        type={animation}
-                                                    />
+                                                    <PixelAnimation key={animation} type={animation}/>
                                                 )
                                             )}
                                         </AnimationRow>

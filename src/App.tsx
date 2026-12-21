@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import { styled, keyframes, css } from "styled-components";
 import { createBrowserRouter, Link, Route, RouterProvider, Routes, useLocation } from "react-router-dom";
 
 import Nav from "./components/Nav";
@@ -7,13 +7,13 @@ import Contact from "./components/Contact";
 import Research from "./components/Research";
 import Reveal from "./components/Reveal";
 import NeonSign from "./components/NeonSign";
+import LanguageLogo from "./components/Logos";
 
 const skills = [
     "React",
     "TypeScript",
     "JavaScript",
     "Python",
-    "Next.js",
     "HTML",
     "CSS",
     "Java",
@@ -54,6 +54,58 @@ const linkColors = {
     },
 };
 
+const Flicker = ($color: LinkColor) => keyframes`
+    0%, 43%, 45%, 47%, 83%, 85%, 100% {
+        color: ${linkColors[$color].lit};
+        border-color: ${linkColors[$color].lit};
+
+        text-shadow:
+            0 0 4px ${linkColors[$color].glow}, 0 0 10px ${linkColors[$color].glow};
+
+        box-shadow: 0 0 5px ${linkColors[$color].glow}, 0 0 14px ${linkColors[$color].glow},
+            inset 0 0 5px ${linkColors[$color].glow};
+    }
+
+    42%, 44%, 46%, 82%, 84% {
+        color: ${linkColors[$color].off};
+        border-color: ${linkColors[$color].off};
+        text-shadow: none;
+        box-shadow: none;
+    }
+`;
+
+const NeonLettering = ($color: LinkColor) => css`
+    color: ${linkColors[$color].lit};
+    font-family: "Chakra Petch", sans-serif;
+    text-shadow: 0 0 4px ${linkColors[$color].glow}, 0 0 10px ${linkColors[$color].glow}80;
+`;
+
+const NeonBorder = ($color: LinkColor) => css`
+    border: 2px solid ${linkColors[$color].lit};
+    border-radius: 0.75rem;
+    background: #080a0f;
+
+    box-shadow:
+        inset 0 0 5px ${linkColors[$color].glow}, inset 0 0 15px ${linkColors[$color].glow}80, inset 0 0 30px ${linkColors[$color].glow}30;
+`;
+
+const NeonDivider = css`
+    border-top: 1px solid #00dfff50;
+
+    &::before {
+        position: absolute;
+        top: -1px;
+        left: 50%;
+        content: "";
+        width: 60%;
+        height: 1px;
+
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent, #c9faff, transparent);
+        box-shadow: 0 0 10px #00dfff80;
+    }
+`;
+
 const Background = styled.div`
     position: relative;
     min-height: 100vh;
@@ -68,9 +120,17 @@ const SiteContent = styled.div`
 `;
 
 const HomePage = styled.main`
+    position: relative;
+    isolation: isolate;
     width: 100%;
     overflow: hidden;
     color: #f8fafc;
+    background-color: #080a0f;
+
+    background-size: 80px 40px;
+    background-image:
+            linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 `;
 
 const Hero = styled.section`
@@ -91,27 +151,26 @@ const Hero = styled.section`
 const HeroContent = styled.div`
     position: relative;
     z-index: 1;
-
     width: min(1120px, 100%);
     margin: 0 auto;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     text-align: center;
 `;
 
 const MutedTitle = styled.h2`
     max-width: 850px;
     margin: 0;
-
-    color: #e2e8f0;
-
+    color: #c9faff;
+    font-family: "Chakra Petch", sans-serif;
     font-size: clamp(1.5rem, 4vw, 2.5rem);
     font-weight: 500;
+
     line-height: 1.4;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.025em;
+
+    text-shadow: 0 0 4px #00dfff80, 0 0 12px #00dfff30;
 `;
 
 const HeroDescription = styled.p`
@@ -125,46 +184,39 @@ const HeroDescription = styled.p`
 const HeroButtons = styled.div`
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-top: 2rem;
-    justify-content: center;
-`;
-
-const PrimaryButton = styled(Link)`
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    min-height: 3.2rem;
-    padding: 0.85rem 1.25rem;
-    border-radius: 0.8rem;
-    background: #5eead4;
-    color: #07111c;
-    font-size: 0.9rem;
-    font-weight: 800;
-    text-decoration: none;
+
+    width: 100%;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+
+    @media (max-width: 500px) {
+        flex-direction: column;
+        gap: 1rem;
+    }
 `;
 
-const SecondaryButton = styled(Link)`
-    display: inline-flex;
+const QuickLinks = styled.div`
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    min-height: 3.2rem;
-    padding: 0.85rem 1.25rem;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 0.8rem;
-    background: rgba(15, 23, 42, 0.45);
-    color: #f8fafc;
-    font-size: 0.9rem;
-    font-weight: 800;
-    text-decoration: none;
+
+    width: 100%;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+
+    @media (max-width: 500px) {
+        flex-direction: column;
+        gap: 1rem;
+    }
 `;
 
 const HeroDetails = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-
     animation: revealDetails 800ms ease-out 2.3s both;
 
     @keyframes revealDetails {
@@ -184,48 +236,6 @@ const HeroDetails = styled.div`
     }
 `;
 
-const QuickLinks = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 2rem;
-`;
-
-const ExternalLink = styled.a<{ $color: LinkColor }>`
-    text-decoration: none;
-    transition: color 160ms ease;
-
-    border: 2px solid ${({ $color }) => linkColors[$color].lit};
-    border-radius: 0.5rem;
-
-    background: transparent;
-    color: ${({ $color }) => linkColors[$color].lit};
-
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    
-    &:hover {
-        color: #5eead4;
-    }
-`;
-
-const AboutSection = styled.section`
-    width: min(1120px, calc(100% - 3rem));
-    margin: 0 auto;
-    padding: 7rem 0;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
-`;
-
-const SectionLabel = styled.p`
-    margin: 0 0 1rem;
-    color: #5eead4;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-`;
-
 const AboutGrid = styled.div`
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
@@ -235,15 +245,6 @@ const AboutGrid = styled.div`
         grid-template-columns: 1fr;
         gap: 2rem;
     }
-`;
-
-const SectionTitle = styled.h2`
-    margin: 0;
-    color: #f8fafc;
-    font-size: clamp(2rem, 5vw, 4rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.045em;
 `;
 
 const AboutText = styled.div`
@@ -259,13 +260,6 @@ const AboutText = styled.div`
     }
 `;
 
-const FeaturedSection = styled.section`
-    width: min(1120px, calc(100% - 3rem));
-    margin: 0 auto;
-    padding: 7rem 0;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
-`;
-
 const SectionHeader = styled.div`
     display: flex;
     align-items: flex-end;
@@ -279,23 +273,11 @@ const SectionHeader = styled.div`
     }
 `;
 
-const ViewAllLink = styled(Link)`
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: #f8fafc;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
 
-    &:hover {
-        color: #5eead4;
-    }
-`;
 
-const ProjectPreviewGrid = styled.div`
+const ProjectGrid = styled.div`
     display: grid;
-    gap: 1rem;
+    gap: 1.75rem;
 `;
 
 const ProjectPreview = styled.article`
@@ -327,20 +309,12 @@ const ProjectNumber = styled.span`
     font-weight: 700;
 `;
 
-const ProjectPreviewContent = styled.div``;
-
-const ProjectPreviewTitle = styled.h3`
-    margin: 0;
-    color: #f8fafc;
-    font-size: clamp(1.4rem, 4vw, 2rem);
-    letter-spacing: -0.025em;
-`;
-
-const ProjectPreviewDescription = styled.p`
-    max-width: 700px;
-    margin: 0.75rem 0 0;
-    color: #94a3b8;
-    line-height: 1.7;
+const ProjectDesc = styled.p`
+    max-width: 800px;
+    margin: 1.25rem 0 0;
+    color: #a8b3c5;
+    font-size: 1rem;
+    line-height: 1.8;
 `;
 
 const TagList = styled.div`
@@ -351,19 +325,16 @@ const TagList = styled.div`
 `;
 
 const Tag = styled.span`
-    padding: 0.4rem 0.7rem;
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 999px;
-    color: #cbd5e1;
-    font-size: 0.75rem;
-    font-weight: 700;
-`;
-
-const SkillsSection = styled.section`
-    width: min(1120px, calc(100% - 3rem));
-    margin: 0 auto;
-    padding: 7rem 0;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 0.45rem 0.85rem;
+    border: 1px solid #ffc52e80;
+    border-radius: 0.35rem;
+    color: #fff4bd;
+    letter-spacing: 0.025em;
+    text-shadow: 0 0 4px #ffc52e80;
+    
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
 `;
 
 const SkillsHeader = styled.div`
@@ -386,55 +357,77 @@ const SkillsDescription = styled.p`
 const SkillList = styled.div`
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2.5rem;
-`;
-
-const Skill = styled.span`
-    padding: 0.75rem 1rem;
-    border: 1px solid rgba(148, 163, 184, 0.17);
-    border-radius: 0.75rem;
-    background: rgba(15, 23, 42, 0.45);
-    color: #cbd5e1;
-    font-size: 0.9rem;
-    font-weight: 700;
-`;
-
-const ContactBanner = styled.section`
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-    width: min(1120px, calc(100% - 3rem));
-    margin: 0 auto 5rem;
-    padding: clamp(2rem, 6vw, 4rem);
-    border: 1px solid rgba(94, 234, 212, 0.24);
-    border-radius: 1.5rem;
-    background: radial-gradient(circle at top right, rgba(94, 234, 212, 0.12), transparent 20rem), rgba(15, 23, 42, 0.6);
-    text-align: left;
+    justify-content: center;
 
-    @media (max-width: 750px) {
-        align-items: flex-start;
-        flex-direction: column;
+    gap: 2rem;
+    margin-top: 3rem;
+
+    & svg {
+        width: 120px;
+        height: 120px;
+    }
+
+    & span {
+        font-size: 1rem;
+    }
+
+    & > div > div {
+        width: 140px;
+        gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+        gap: 1.5rem;
+        margin-top: 2rem;
     }
 `;
 
-const ContactBannerText = styled.div`
+const ContactBanner = styled.section`
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 3rem;
+    ${NeonBorder("green")};
+    width: min(1120px, calc(100% - 3rem));
+    margin: 0 auto 5rem;
+
+    padding: clamp(2rem, 6vw, 4rem);
+    box-sizing: border-box;
+
+    text-align: left;
+
+    @media (max-width: 750px) {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 2rem;
+        text-align: center;
+    }
+`;
+
+const ContactText = styled.div`
     max-width: 720px;
 `;
 
-const ContactBannerTitle = styled.h2`
+const ContactTitle = styled.h2`
+    ${NeonLettering("green")};
     margin: 0;
-    color: #f8fafc;
     font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
 `;
 
-const ContactBannerDescription = styled.p`
-    margin: 1rem 0 0;
-    color: #94a3b8;
-    line-height: 1.7;
+const ContactDesc = styled.p`
+    margin: 1.25rem 0 0;
+    color: #a8b3c5;
+    font-size: 1rem;
+    line-height: 1.8;
 `;
 
 const PageTransition = styled.div`
@@ -457,6 +450,182 @@ const PageTransition = styled.div`
     }
 `;
 
+const Buttons = css<{ $color: LinkColor }>`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 180px;
+    min-height: 54px;
+    padding: 0.8rem 1.2rem;
+    box-sizing: border-box;
+
+    border: 2px solid ${({ $color }) => linkColors[$color].lit};
+    border-radius: 0.5rem;
+
+    background: transparent;
+    color: ${({ $color }) => linkColors[$color].lit};
+
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+
+    text-shadow:
+        0 0 4px ${({ $color }) => linkColors[$color].glow},
+        0 0 10px ${({ $color }) => linkColors[$color].glow};
+
+    box-shadow:
+        0 0 5px ${({ $color }) => linkColors[$color].glow},
+        0 0 14px ${({ $color }) => linkColors[$color].glow},
+        inset 0 0 5px ${({ $color }) => linkColors[$color].glow};
+
+    animation:
+        ${({ $color }) => Flicker($color)}
+        ${({ $color }) => linkColors[$color].duration}s
+        steps(1, end)
+        infinite;
+
+    animation-delay:
+        ${({ $color }) => linkColors[$color].delay}s;
+
+    &:hover,
+    &:focus-visible {
+        animation: none;
+
+        background: ${({ $color }) => linkColors[$color].glow}15;
+
+        box-shadow:
+            0 0 8px ${({ $color }) => linkColors[$color].glow},
+            0 0 22px ${({ $color }) => linkColors[$color].glow},
+            inset 0 0 9px ${({ $color }) => linkColors[$color].glow};
+    }
+
+    &:focus-visible {
+        outline: 2px solid ${({ $color }) => linkColors[$color].lit};
+        outline-offset: 5px;
+    }
+
+    @media (max-width: 500px) {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+`;
+
+const InternalLink = styled(Link)<{ $color: LinkColor }>`
+    ${Buttons}
+`;
+
+const ExternalLink = styled.a<{ $color: LinkColor }>`
+    ${Buttons}
+`;
+
+const ProjectTitle = styled.h3`
+    ${NeonLettering("cyan")}
+
+    margin: 0;
+
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.025em;
+
+    &::after {
+        display: block;
+
+        width: 75px;
+        height: 2px;
+        margin-top: 0.75rem;
+
+        background: #c9faff;
+
+        box-shadow:
+                0 0 5px #00dfff,
+                0 0 10px #00dfff;
+
+        content: "";
+    }
+`;
+
+const SectionLabel = styled.p`
+    ${NeonLettering("gold")}
+
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    &::before {
+        width: 25px;
+        height: 2px;
+
+        background: #fff4bd;
+        box-shadow: 0 0 5px #ffc52e, 0 0 10px #ffc52e;
+
+        content: "";
+    }
+`;
+
+const SectionStarter = styled.section`
+    position: relative;
+
+    width: min(1120px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 7rem 0;
+
+    ${NeonDivider};
+
+    @media (max-width: 700px) {
+    padding: 4rem 0;
+}
+`;
+
+const SectionTitle = styled.h2`
+    ${NeonLettering("cyan")}
+
+    margin: 0;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+
+    &::after {
+        display: block;
+
+        width: 100px;
+        height: 2px;
+        margin-top: 1.25rem;
+
+        border-radius: 2px;
+        background: #c9faff;
+
+        box-shadow: 0 0 5px #00dfff, 0 0 10px #00dfff;
+
+        content: "";
+    }
+`;
+
+const ViewAll = styled(Link)<{ $color: LinkColor }>`
+    ${Buttons};
+
+    width: 220px;
+    flex-shrink: 0;
+`;
+
 function Home() {
     return (
         <HomePage>
@@ -466,9 +635,7 @@ function Home() {
 
                     <HeroDetails>
 
-                        <MutedTitle>
-                            I build software that turns ideas into useful experiences.
-                        </MutedTitle>
+                        <MutedTitle>I build software that turns ideas into useful experiences.</MutedTitle>
 
                         <HeroDescription>
                             I’m a computer science student at Boston University
@@ -478,32 +645,26 @@ function Home() {
                         </HeroDescription>
 
                         <HeroButtons>
-                            <PrimaryButton to="/projects">
-                                View My Projects
-                            </PrimaryButton>
-
-                            <SecondaryButton to="/contact">
-                                Contact Me
-                            </SecondaryButton>
+                            <InternalLink $color="cyan" to="/projects">My Projects</InternalLink>
+                            <InternalLink $color="pink" to="/contact">Contact Me</InternalLink>
                         </HeroButtons>
 
                         <QuickLinks>
-                            <ExternalLink $color="gold"
-                                href="https://github.com/brendanmcoyne"
+                            <ExternalLink
+                                $color="gold" href="https://github.com/brendanmcoyne"
                                 target="_blank" rel="noreferrer"
                             >
                                 GitHub
                             </ExternalLink>
 
-                            <ExternalLink $color="pink"
-                                href="https://www.linkedin.com/in/brendanmcoyne/"
+                            <ExternalLink
+                                $color="pink" href="https://www.linkedin.com/in/brendanmcoyne/"
                                 target="_blank" rel="noreferrer"
                             >
                                 LinkedIn
                             </ExternalLink>
 
-                            <ExternalLink $color="green"
-                                href="mailto:brendanmcoyne04@gmail.com">
+                            <ExternalLink $color="green" href="mailto:brendanmcoyne04@gmail.com">
                                 Email
                             </ExternalLink>
                         </QuickLinks>
@@ -511,7 +672,7 @@ function Home() {
                 </HeroContent>
             </Hero>
 
-            <AboutSection>
+            <SectionStarter>
                 <Reveal direction="down">
                     <SectionLabel>About Me</SectionLabel>
                 </Reveal>
@@ -540,129 +701,123 @@ function Home() {
                         </AboutText>
                     </Reveal>
                 </AboutGrid>
-            </AboutSection>
+            </SectionStarter>
 
-            <FeaturedSection>
+            <SectionStarter>
                 <SectionHeader>
                     <div>
                         <SectionLabel>Featured Work</SectionLabel>
                         <SectionTitle>Projects I’ve worked on.</SectionTitle>
                     </div>
 
-                    <ViewAllLink to="/projects">
+                    <ViewAll $color="pink" to="/projects">
                         View all projects
-                    </ViewAllLink>
+                    </ViewAll>
                 </SectionHeader>
 
-                <ProjectPreviewGrid>
-                    <ProjectPreview>
-                        <ProjectNumber>01</ProjectNumber>
+                <ProjectGrid>
+                    <Reveal direction="right">
+                        <ProjectPreview>
+                            <ProjectNumber>01</ProjectNumber>
 
-                        <ProjectPreviewContent>
-                            <ProjectPreviewTitle>
-                                Rolls Game Website
-                            </ProjectPreviewTitle>
+                            <div>
+                                <ProjectTitle>Rolls Game Website</ProjectTitle>
 
-                            <ProjectPreviewDescription>
-                                A full-stack collectible game with timed rewards, user
-                                progression, persistent data, trading, and email notifications.
-                            </ProjectPreviewDescription>
+                                <ProjectDesc>
+                                    A full-stack collectible game with timed rewards,
+                                    user progression, persistent data, trading, and
+                                    email notifications.
+                                </ProjectDesc>
 
-                            <TagList>
-                                <Tag>React</Tag>
-                                <Tag>Full Stack</Tag>
-                                <Tag>Backend</Tag>
-                            </TagList>
-                        </ProjectPreviewContent>
-                    </ProjectPreview>
+                                <TagList>
+                                    <Tag>React</Tag>
+                                    <Tag>Full Stack</Tag>
+                                    <Tag>Backend</Tag>
+                                </TagList>
+                            </div>
+                        </ProjectPreview>
+                    </Reveal>
 
-                    <ProjectPreview>
-                        <ProjectNumber>02</ProjectNumber>
+                    <Reveal direction="left" delay={100}>
+                        <ProjectPreview>
+                            <ProjectNumber>02</ProjectNumber>
 
-                        <ProjectPreviewContent>
-                            <ProjectPreviewTitle>
-                                Baseball League Website
-                            </ProjectPreviewTitle>
+                            <div>
+                                <ProjectTitle>Baseball League Website</ProjectTitle>
 
-                            <ProjectPreviewDescription>
-                                A responsive league website featuring detailed player
-                                statistics, CSV data processing, and Google authentication.
-                            </ProjectPreviewDescription>
+                                <ProjectDesc>
+                                    A responsive league website featuring detailed
+                                    player statistics, CSV data processing, and
+                                    Google authentication.
+                                </ProjectDesc>
 
-                            <TagList>
-                                <Tag>React</Tag>
-                                <Tag>Google OAuth</Tag>
-                                <Tag>Data Processing</Tag>
-                            </TagList>
-                        </ProjectPreviewContent>
-                    </ProjectPreview>
+                                <TagList>
+                                    <Tag>React</Tag>
+                                    <Tag>Google OAuth</Tag>
+                                    <Tag>Data Processing</Tag>
+                                </TagList>
+                            </div>
+                        </ProjectPreview>
+                    </Reveal>
 
-                    <ProjectPreview>
-                        <ProjectNumber>03</ProjectNumber>
+                    <Reveal direction="right" delay={200}>
+                        <ProjectPreview>
+                            <ProjectNumber>03</ProjectNumber>
 
-                        <ProjectPreviewContent>
-                            <ProjectPreviewTitle>
-                                Distributed Systems Research
-                            </ProjectPreviewTitle>
+                            <div>
+                                <ProjectTitle>Distributed Systems Research</ProjectTitle>
 
-                            <ProjectPreviewDescription>
-                                Research examining how large language models can recreate and
-                                reason about distributed-system protocols.
-                            </ProjectPreviewDescription>
+                                <ProjectDesc>
+                                    Research examining how large language models
+                                    can recreate and reason about distributed-system
+                                    protocols.
+                                </ProjectDesc>
 
-                            <TagList>
-                                <Tag>Python</Tag>
-                                <Tag>LLMs</Tag>
-                                <Tag>Distributed Systems</Tag>
-                            </TagList>
-                        </ProjectPreviewContent>
-                    </ProjectPreview>
-                </ProjectPreviewGrid>
-            </FeaturedSection>
+                                <TagList>
+                                    <Tag>Python</Tag>
+                                    <Tag>LLMs</Tag>
+                                    <Tag>Distributed Systems</Tag>
+                                </TagList>
+                            </div>
+                        </ProjectPreview>
+                    </Reveal>
+                </ProjectGrid>
+            </SectionStarter>
 
-            <SkillsSection>
+            <SectionStarter>
                 <SectionLabel>Technologies</SectionLabel>
 
                 <SkillsHeader>
                     <SectionTitle>Tools I use to build.</SectionTitle>
 
                     <SkillsDescription>
-                        I work across frontend development, backend logic, data processing,
-                        and software research.
+                        I work across frontend development, backend logic,
+                        data processing, and software research.
                     </SkillsDescription>
                 </SkillsHeader>
 
                 <SkillList>
                     {skills.map((skill, index) => (
-                        <Reveal
-                            key={skill}
-                            direction="up"
-                            delay={index * 60}
-                            distance={15}
-                        >
-                            <Skill>{skill}</Skill>
+                        <Reveal key={skill} direction="up" delay={index * 60} distance={15}>
+                            <LanguageLogo language={skill} />
                         </Reveal>
                     ))}
                 </SkillList>
-            </SkillsSection>
+            </SectionStarter>
 
             <ContactBanner>
-                <ContactBannerText>
+                <ContactText>
                     <SectionLabel>Let’s Connect</SectionLabel>
 
-                    <ContactBannerTitle>
-                        Have a project or opportunity in mind?
-                    </ContactBannerTitle>
+                    <ContactTitle>Have a project or opportunity in mind?</ContactTitle>
 
-                    <ContactBannerDescription>
+                    <ContactDesc>
                         I’m always interested in discussing new ideas, development
                         opportunities, and collaborative projects.
-                    </ContactBannerDescription>
-                </ContactBannerText>
+                    </ContactDesc>
+                </ContactText>
 
-                <PrimaryButton to="/contact">
-                    Send Me a Message
-                </PrimaryButton>
+                <InternalLink $color="cyan" to="/contact">Send Me a Message</InternalLink>
             </ContactBanner>
         </HomePage>
     );
@@ -690,12 +845,7 @@ function Root() {
     );
 }
 
-const router = createBrowserRouter([
-    {
-        path: "*",
-        Component: Root,
-    },
-]);
+const router = createBrowserRouter([{path: "*", Component: Root}]);
 
 export default function App() {
     return <RouterProvider router={router} />;

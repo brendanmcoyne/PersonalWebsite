@@ -48,11 +48,14 @@ const NeonSVG = styled.svg`
 const Tube = styled.g<{ $color: TubeColor }>`
     stroke: ${({ $color }) => colors[$color].lit};
     stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
     fill: none;
-    
+
     filter:
-        drop-shadow(0 0 2px ${({ $color }) => colors[$color].glow})
-        drop-shadow(0 0 5px ${({ $color }) => colors[$color].glow});
+            drop-shadow(0 0 2px ${({ $color }) => colors[$color].glow})
+            drop-shadow(0 0 5px ${({ $color }) => colors[$color].glow});
 `;
 
 const LanguageName = styled.span<{ $color: TubeColor }>`
@@ -63,6 +66,36 @@ const LanguageName = styled.span<{ $color: TubeColor }>`
     font-size: 0.75rem;
     font-weight: 600;
 `;
+
+// HTML
+
+function HTMLSign() {
+    return (
+        <Tube $color="pink">
+            {/* Shield */}
+            <path d="
+                M 8 5
+                H 62
+                L 57 56
+                L 35 65
+                L 13 56
+                Z
+            " />
+
+            {/* Number 5 */}
+            <path d="
+                M 48 19
+                H 23
+                L 24 32
+                H 46
+                L 44 46
+                L 35 50
+                L 25 46
+                L 24 40
+            " />
+        </Tube>
+    );
+}
 
 // TYPESCRIPT
 
@@ -86,6 +119,40 @@ function TypeScriptSign() {
                 M 56 32
                 C 40 23 34 39 47 42
                 C 64 47 55 62 40 53
+            " />
+        </Tube>
+    );
+}
+
+// CSS
+
+function CSSSign() {
+    return (
+        <Tube $color="cyan">
+            {/* Shield */}
+            <path d="
+                M 8 5
+                H 62
+                L 57 56
+                L 35 65
+                L 13 56
+                Z
+            " />
+
+            {/* 3 */}
+            <path d="
+                M 23 19
+                H 48
+                L 46 32
+                H 29
+            " />
+
+            <path d="
+                M 46 32
+                L 44 46
+                L 35 50
+                L 25 46
+                L 24 40
             " />
         </Tube>
     );
@@ -121,6 +188,56 @@ function JavaScriptSign() {
     );
 }
 
+// JAVA
+
+function JavaSign() {
+    return (
+        <>
+            {/* Rising steam */}
+            <Tube $color="pink">
+                <path d="
+                    M 34 29
+                    C 15 17 47 14 34 3
+                " />
+
+                <path d="
+                    M 43 28
+                    C 31 20 54 15 47 9
+                " />
+            </Tube>
+
+            <Tube $color="gold">
+                {/* Coffee cup */}
+                <ellipse
+                    cx="31"
+                    cy="36"
+                    rx="20"
+                    ry="6"
+                />
+
+                <path d="
+                    M 11 36
+                    L 16 53
+                    Q 31 64 46 53
+                    L 51 36
+                " />
+
+                {/* Handle */}
+                <path d="
+                    M 51 39
+                    C 67 33 67 53 47 53
+                " />
+
+                {/* Saucer */}
+                <path d="
+                    M 5 58
+                    Q 35 73 65 58
+                " />
+            </Tube>
+        </>
+    );
+}
+
 // SQL
 
 function SQLSign() {
@@ -152,6 +269,38 @@ function SQLSign() {
                 M 8 42
                 A 27 10 0 0 0 62 42
             " />
+        </Tube>
+    );
+}
+
+// C#
+
+function CSharpSign() {
+    return (
+        <Tube $color="green">
+            {/* Hexagon */}
+            <path d="
+                M 35 4
+                L 62 19
+                V 51
+                L 35 66
+                L 8 51
+                V 19
+                Z
+            " />
+
+            {/* C */}
+            <path d="
+                M 36 24
+                C 12 11 12 59 36 46
+            " />
+
+            {/* Hash */}
+            <path d="M 45 26 L 41 44" />
+            <path d="M 53 26 L 49 44" />
+
+            <path d="M 39 32 H 56" />
+            <path d="M 37 39 H 54" />
         </Tube>
     );
 }
@@ -247,14 +396,7 @@ function ReactSign() {
 }
 export default function LanguageLogo({language}: LanguageLogoProps) {
 
-    const signs: Record<
-        string,
-        {
-            sign: ReactNode;
-            color: TubeColor;
-            name: string;
-        }
-    > = {
+    const signs: Record<string, {sign: ReactNode; color: TubeColor; name: string}> = {
         typescript: {
             sign: <TypeScriptSign />,
             color: "cyan",
@@ -279,6 +421,26 @@ export default function LanguageLogo({language}: LanguageLogoProps) {
             sign: <ReactSign />,
             color: "cyan",
             name: "React",
+        },
+        java: {
+            sign: <JavaSign />,
+            color: "gold",
+            name: "Java",
+        },
+        "c#": {
+            sign: <CSharpSign />,
+            color: "green",
+            name: "C#",
+        },
+        css: {
+            sign: <CSSSign />,
+            color: "cyan",
+            name: "CSS",
+        },
+        html: {
+            sign: <HTMLSign />,
+            color: "pink",
+            name: "HTML",
         },
     };
 

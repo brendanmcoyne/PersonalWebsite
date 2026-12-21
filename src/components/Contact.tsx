@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { styled } from "styled-components";
+import styled, { keyframes } from "styled-components";
 import PixelAnimation from "./PixelAnimation.tsx";
+import Reveal from "./Reveal";
+import { Sign, NeonText } from "./NeonStyles";
 
 type LinkColor = "cyan" | "pink" | "gold" | "green";
 
@@ -35,53 +37,116 @@ const linkColors = {
     },
 };
 
+const Page = styled.main`
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+
+    color: #f8fafc;
+    background-color: #080a0f;
+
+    background-size: 80px 40px;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+
+    &::before {
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(ellipse at top, transparent, rgba(0, 0, 0, 0.65));
+
+        content: "";
+        pointer-events: none;
+        z-index: -1;
+    }
+`;
+
 const ContactSection = styled.section`
+    position: relative;
+    z-index: 1;
+
     width: min(900px, calc(100% - 2rem));
     margin: 0 auto;
-    padding: 7rem 0;
+    padding: 8rem 0 6rem;
+
+    @media (max-width: 700px) {
+        padding: 6rem 0 4rem;
+    }
 `;
 
 const ContactCard = styled.div`
     position: relative;
+    isolation: isolate;
+    width: 100%;
+    box-sizing: border-box;
     overflow: hidden;
     padding: clamp(1.5rem, 5vw, 3.5rem);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 1.5rem;
-    background:
-    radial-gradient(circle at top right, rgba(94, 234, 212, 0.1), transparent 18rem),
-    rgba(15, 23, 42, 0.55);
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(18px);
+    border: 2px solid #d5ffe2;
+    border-radius: 0.75rem;
+
+    background: #080a0f;
+    box-shadow: inset 0 0 5px #20ff69, inset 0 0 15px #20ff6980, inset 0 0 30px #20ff6930;
 `;
 
 const Header = styled.div`
-    max-width: 650px;
-    margin: 0 auto 2.5rem;
+    max-width: 750px;
+    margin: 0 auto 4rem;
     text-align: center;
 `;
 
-const Eyebrow = styled.p`
-    margin: 0 0 0.75rem;
-    color: #5eead4;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+const Title = styled.h2`
+    margin: 0;
+    color: #c9faff;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.75rem);
+    font-weight: 600;
+
+    line-height: 1.2;
+    letter-spacing: 0.025em;
+    text-shadow: 0 0 4px #00dfff, 0 0 10px #00dfff80;
+
+    &::after {
+        display: block;
+        width: 100px;
+        height: 2px;
+        margin: 1.25rem auto 0;
+        background: #c9faff;
+        border-radius: 2px;
+        box-shadow: 0 0 5px #00dfff, 0 0 10px #00dfff;
+        content: "";
+    }
 `;
 
-const Title = styled.h1`
-    margin: 0;
-    color: #f8fafc;
-    font-size: clamp(2.25rem, 6vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
+const Flicker = ($color: LinkColor) => keyframes`
+    0%, 43%, 45%, 47%, 83%, 85%, 100% {
+        color: ${linkColors[$color].lit};
+        border-color: ${linkColors[$color].lit};
+
+        text-shadow: 0 0 4px ${linkColors[$color].glow}, 0 0 10px ${linkColors[$color].glow};
+
+        box-shadow:
+            0 0 5px ${linkColors[$color].glow},
+            0 0 14px ${linkColors[$color].glow},
+            inset 0 0 5px ${linkColors[$color].glow};
+    }
+
+    42%, 44%, 46%, 82%, 84% {
+        color: ${linkColors[$color].off};
+        border-color: ${linkColors[$color].off};
+
+        text-shadow: none;
+        box-shadow: none;
+    }
 `;
 
 const Description = styled.p`
-    margin: 1rem auto 0;
-    color: #94a3b8;
+    max-width: 650px;
+    margin: 1.75rem auto 0;
+    color: #a8b3c5;
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.8;
 `;
 
 const Form = styled.form`
@@ -108,38 +173,42 @@ const Field = styled.div`
 `;
 
 const Label = styled.label`
-    color: #cbd5e1;
+    color: #fff4bd;
+    font-family: "Chakra Petch", sans-serif;
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 0 4px #ffc52e, 0 0 10px #ffc52e50;
 `;
 
 const boxStyle = `
     width: 100%;
     padding: 0.95rem 1rem;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 0.8rem;
     box-sizing: border-box;
-    background: rgba(2, 6, 23, 0.55);
+
+    border: 1px solid #00dfff60;
+    border-radius: 0.5rem;
+    background: #080a0f;
     color: #f8fafc;
+
     font: inherit;
     outline: none;
-    transition:
-        border-color 160ms ease,
-        box-shadow 160ms ease,
-        background 160ms ease;
+
+    box-shadow: inset 0 0 5px #00dfff15;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 
     &::placeholder {
         color: #64748b;
     }
 
     &:hover {
-        border-color: rgba(148, 163, 184, 0.4);
+        border-color: #00dfff;
     }
 
     &:focus {
-        border-color: #5eead4;
-        background: rgba(2, 6, 23, 0.75);
-        box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
+        border-color: #c9faff;
+        box-shadow: inset 0 0 5px #00dfff50, inset 0 0 15px #00dfff20, 0 0 8px #00dfff50;
     }
 `;
 
@@ -157,36 +226,70 @@ const SubmitButton = styled.button<{ $color: LinkColor }>`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    max-width: 200px;
-    gap: 0.55rem;
-    min-height: 3.25rem;
-    padding: 0.85rem 1.4rem;
-    font: inherit;
+    width: 220px;
+    min-height: 54px;
+    padding: 0.8rem 1.2rem;
 
+    box-sizing: border-box;
     border: 2px solid ${({ $color }) => linkColors[$color].lit};
     border-radius: 0.5rem;
-
     background: transparent;
     color: ${({ $color }) => linkColors[$color].lit};
 
     font-family: "Chakra Petch", sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-    
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
     cursor: pointer;
-    transition:
-        transform 160ms ease,
-        background 160ms ease, 
-        box-shadow 160ms ease;
+
+    text-shadow:
+        0 0 4px ${({ $color }) => linkColors[$color].glow},
+        0 0 10px ${({ $color }) => linkColors[$color].glow};
+
+    box-shadow:
+        0 0 5px ${({ $color }) => linkColors[$color].glow},
+        0 0 14px ${({ $color }) => linkColors[$color].glow},
+        inset 0 0 5px ${({ $color }) => linkColors[$color].glow};
+
+    animation:
+        ${({ $color }) => Flicker($color)}
+        ${({ $color }) => linkColors[$color].duration}s
+        steps(1, end)
+        infinite;
+
+    animation-delay:
+        ${({ $color }) => linkColors[$color].delay}s;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        background: ${({ $color }) => linkColors[$color].glow}15;
+
+        box-shadow:
+            0 0 8px ${({ $color }) => linkColors[$color].glow},
+            0 0 22px ${({ $color }) => linkColors[$color].glow},
+            inset 0 0 9px ${({ $color }) => linkColors[$color].glow};
+    }
 
     &:focus-visible {
-        outline: 2px solid #f8fafc;
-        outline-offset: 4px;
+        outline: 2px solid ${({ $color }) => linkColors[$color].lit};
+        outline-offset: 5px;
     }
 
     &:disabled {
+        animation: none;
         cursor: not-allowed;
         opacity: 0.65;
+    }
+
+    @media (max-width: 500px) {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 `;
 
@@ -196,6 +299,28 @@ const StatusMessage = styled.p<{ $success?: boolean }>`
     color: ${({ $success }) => ($success ? "#5eead4" : "#fca5a5")};
     font-size: 0.9rem;
     text-align: center;
+`;
+
+const CardHeader = styled.div`
+    max-width: 650px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+`;
+
+const CardBottom = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 1rem;
+`;
+
+const SubmitRow = styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 1rem;
 `;
 
 export default function Contact() {
@@ -215,10 +340,7 @@ export default function Contact() {
         setStatus("");
 
         try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                body: formData,
-            });
+            const response = await fetch("https://api.web3forms.com/submit", {method: "POST", body: formData});
 
             const data = await response.json();
 
@@ -239,79 +361,93 @@ export default function Contact() {
     }
 
     return (
-        <ContactSection>
-            <PixelAnimation type="paper" />
-            <ContactCard>
+        <Page>
+            <ContactSection>
                 <Header>
-                    <Eyebrow>Get in touch</Eyebrow>
-
-                    <Title>Let’s build something together.</Title>
+                    <Sign>
+                        <NeonText>Contact</NeonText>
+                    </Sign>
 
                     <Description>
-                        Have a project, opportunity, or question in mind? Send me a message
-                        and I’ll respond as soon as I can.
-                    </Description>
+                        Have a project, opportunity, or question in mind? I'd love to hear from you.</Description>
                 </Header>
 
-                <Form onSubmit={onSubmit}>
-                    <Row>
-                        <Field>
-                            <Label htmlFor="name">Name</Label>
-                            <Input
-                                id="name"
-                                type="text"
-                                name="name"
-                                placeholder="Your name"
-                                autoComplete="name"
-                                required
-                            />
-                        </Field>
+                <Reveal direction="right">
+                    <ContactCard>
+                        <CardHeader>
+                            <Title>Let’s build something together!</Title>
+                            <Description>Send me a message and I’ll respond as soon as I can.</Description>
+                        </CardHeader>
 
-                        <Field>
-                            <Label htmlFor="email">Email</Label>
-                            <Input
-                                id="email"
-                                type="email"
-                                name="email"
-                                placeholder="you@example.com"
-                                autoComplete="email"
-                                required
-                            />
-                        </Field>
-                    </Row>
+                        <Form onSubmit={onSubmit}>
+                            <Row>
+                                <Field>
+                                    <Label htmlFor="name">Name</Label>
 
-                    <Field>
-                        <Label htmlFor="subject">Subject</Label>
-                        <Input
-                            id="subject"
-                            type="text"
-                            name="subject"
-                            placeholder="What would you like to discuss?"
-                            required
-                        />
-                    </Field>
+                                    <Input
+                                        id="name"
+                                        type="text"
+                                        name="name"
+                                        placeholder="Your name"
+                                        autoComplete="name"
+                                        required
+                                    />
+                                </Field>
 
-                    <Field>
-                        <Label htmlFor="message">Message</Label>
-                        <TextArea
-                            id="message" name="message"
-                            placeholder="Tell me a little about your project or idea..."
-                            required
-                        />
-                    </Field>
+                                <Field>
+                                    <Label htmlFor="email">Email</Label>
 
-                    <div style={{justifyContent: "center"}}>
-                        <SubmitButton $color="green" type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? "Sending..." : "Send Message"}
-                        </SubmitButton>
-                    </div>
+                                    <Input
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        placeholder="you@example.com"
+                                        autoComplete="email"
+                                        required
+                                    />
+                                </Field>
+                            </Row>
 
-                </Form>
+                            <Field>
+                                <Label htmlFor="subject">Subject</Label>
 
-                <StatusMessage $success={isSuccess} role="status" aria-live="polite">
-                    {status}
-                </StatusMessage>
-            </ContactCard>
-        </ContactSection>
+                                <Input
+                                    id="subject"
+                                    type="text"
+                                    name="subject"
+                                    placeholder="What would you like to discuss?"
+                                    required
+                                />
+                            </Field>
+
+                            <Field>
+                                <Label htmlFor="message">Message</Label>
+
+                                <TextArea
+                                    id="message"
+                                    name="message"
+                                    placeholder="Tell me a little about your project or idea..."
+                                    required
+                                />
+                            </Field>
+
+                            <CardBottom>
+                                <PixelAnimation type="paper" />
+
+                                <SubmitRow>
+                                    <SubmitButton $color="green" type="submit" disabled={isSubmitting}>
+                                        {isSubmitting ? "Sending..." : "Send Message"}
+                                    </SubmitButton>
+                                </SubmitRow>
+                            </CardBottom>
+                        </Form>
+
+                        <StatusMessage $success={isSuccess} role="status" aria-live="polite">
+                            {status}
+                        </StatusMessage>
+                    </ContactCard>
+                </Reveal>
+            </ContactSection>
+        </Page>
     );
 }
